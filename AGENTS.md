@@ -23,7 +23,22 @@ Every issue has these six parts:
 **If it succeeds:** What comes next.
 ```
 
-Keep issues small: one change. If the outcome needs the word "and," split it.
+Keep issues small:
+
+- One change. If the outcome needs the word "and," split it.
+- The experiment is as small as the change. Something you can run right away, in minutes: one command, or one question to a fresh agent. No studies, no control groups, no scoring.
+- Only the six parts. No scope sections, checklists, or extra headings.
+
+Example:
+
+```
+**Outcome:** A fresh clone installs cleanly with pnpm.
+**Prediction:** `pnpm install` on a fresh clone exits 0 with no errors or version warnings.
+**Experiment:** Clone the repo into a new folder and run `pnpm install`.
+**When:** Immediately, before merge.
+**If it fails:** Alert a human and question the choice. Should we be using pnpm? Is this really a monorepo?
+**If it succeeds:** Move on to the next issue.
+```
 
 ## Repo
 
