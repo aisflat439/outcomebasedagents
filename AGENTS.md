@@ -6,11 +6,13 @@ We build like scientists: every change starts as a prediction, and we run an exp
 
 1. Work starts from a GitHub issue. No issue, no work.
 2. One issue, one PR. The PR says `Closes #N`.
-3. Run the issue's experiment before asking for a merge. Post the result on the PR: did the prediction hold?
+3. Run the issue's experiment before asking for a merge. Post the result on the PR: did the prediction hold? If the experiment gives a fresh agent only one file, copy that file to an empty folder first. Agent harnesses load `AGENTS.md` automatically, which spoils the result.
 4. If it failed, stop and tell a human. Question the choice behind the work; don't just patch until it passes.
 5. If it succeeded, move on to what the issue says comes next.
 
 ## Writing an issue
+
+More depth, with good and bad examples: [docs/issues.md](docs/issues.md).
 
 Every issue has these six parts:
 
