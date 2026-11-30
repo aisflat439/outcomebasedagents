@@ -2,6 +2,7 @@
 import Label from "../components/kitchen-sink/Label.astro";
 import Section from "../components/kitchen-sink/Section.astro";
 import Button from "../components/Button.astro";
+import Header from "../components/Header.astro";
 import Link from "../components/Link.astro";
 import { colors, spacing, typeScale } from "../foundations.ts";
 import Base from "../layouts/Base.astro";
@@ -101,6 +102,21 @@ import Base from "../layouts/Base.astro";
           <Button href="/kitchen-sink" variant="secondary" tone="paper">Read the docs</Button>
         </div>
       </div>
+    </div>
+  </Section>
+
+  <Section title="Header" issue={41}>
+    <Label>Current page: /docs. Narrow the window to see the nav wrap.</Label>
+    <div class="border-4 border-ink">
+      <Header
+        current="/docs"
+        links={[
+          { label: "How it works", href: "/how" },
+          { label: "Docs", href: "/docs" },
+          { label: "Pricing", href: "/pricing" },
+          { label: "GitHub", href: "https://github.com/aisflat439/outcomebasedagents" },
+        ]}
+      />
     </div>
   </Section>
 </Base>
