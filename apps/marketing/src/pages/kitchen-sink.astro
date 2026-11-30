@@ -11,6 +11,7 @@ import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 import Hero from "../components/Hero.astro";
 import PosterFrame from "../components/PosterFrame.astro";
+import OutcomeMemo from "../components/OutcomeMemo.astro";
 import Pricing from "../components/Pricing.astro";
 import Quote from "../components/Quote.astro";
 import SectionHeading from "../components/SectionHeading.astro";
@@ -46,7 +47,7 @@ import Base from "../layouts/Base.astro";
     </div>
 
     <h3 class="mt-16 mb-4 font-display text-title uppercase">Fonts</h3>
-    <div class="grid gap-10 md:grid-cols-3">
+    <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
       {
         fonts.map((f) => (
           <div data-font-sample={f.name}>
@@ -59,6 +60,7 @@ import Base from "../layouts/Base.astro";
                 f.name === "display" && "font-display uppercase",
                 f.name === "serif" && "font-serif font-bold",
                 f.name === "body" && "font-body",
+                f.name === "mono" && "font-mono",
               ]}
             >
               guess who's coming
@@ -315,6 +317,19 @@ import Base from "../layouts/Base.astro";
       <StatusStamp status="inconclusive" />
       <StatusStamp status="waiting" />
     </div>
+  </Section>
+
+  <Section title="Outcome memo" issue={110}>
+    <Label>Typewritten, after the body of a 1955 Western Union telegram</Label>
+    <OutcomeMemo
+      re="#482 Resend expired invites"
+      outcome="Admins recover expired invites without contacting support."
+      prediction="At least 70% of expired-invite cases end with the teammate joining within 48 hours, with no support ticket."
+      experiment="Compare self-service recoveries with invite-related support tickets for the first 14 days after rollout."
+      when="14 days after the feature reaches all admins."
+      ifFails="Alert a human. Question whether resending is the real problem, or whether admins can't find the button."
+      ifSucceeds="Close the experiment. Keep watching the outcome monthly."
+    />
   </Section>
 
   <Section title="FAQ" issue={52}>
