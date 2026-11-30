@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "@fontsource/anton";
 @import "@fontsource-variable/jost";
+@import "@fontsource-variable/fraunces/full.css";
 
 @theme static {
   --color-*: initial;
@@ -14,6 +15,7 @@
   --color-red: #d52b1e;
 
   --font-display: "Anton", "Impact", sans-serif;
+  --font-serif: "Fraunces Variable", "Cooper", Georgia, serif;
   --font-body: "Jost Variable", "Futura", sans-serif;
 
   --text-poster: clamp(4.5rem, 14vw, 11rem);
@@ -32,6 +34,10 @@
 }
 
 @layer base {
+  .font-serif {
+    font-variation-settings: "SOFT" 100, "WONK" 1;
+  }
+
   html {
     background-color: var(--color-paper);
     color: var(--color-ink);

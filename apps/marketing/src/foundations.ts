@@ -21,6 +21,12 @@ export function block(name: ColorName): string {
 
 export const brights: ColorName[] = ["tangerine", "sun", "tiffany", "magenta", "cobalt", "red"];
 
+export const fonts = [
+  { name: "display", family: "Anton", use: "Posters and headlines. Tall, condensed, loud." },
+  { name: "serif", family: "Fraunces Variable", use: "Warm '60s serif, after The Apartment and Guess Who's Coming to Dinner." },
+  { name: "body", family: "Jost Variable", use: "Paragraphs. Futura-like." },
+] as const;
+
 export const typeScale = [
   { name: "poster", font: "display", use: "One per page. The hero." },
   { name: "headline", font: "display", use: "Section headings." },
