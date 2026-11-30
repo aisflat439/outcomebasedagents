@@ -28,10 +28,16 @@ describe("Comparison", () => {
     expect(html).toContain("See if it held");
   });
 
-  it("defaults to Anatomy of a Murder's sun on the left and red on the right", async () => {
+  it("defaults to ink for the old way and tangerine for ours", async () => {
     const html = await container.renderToString(Comparison, { props });
-    expect(html.indexOf(block("sun"))).toBeGreaterThan(-1);
-    expect(html.indexOf(block("sun"))).toBeLessThan(html.indexOf(block("red")));
+    expect(html.indexOf(block("ink"))).toBeGreaterThan(-1);
+    expect(html.indexOf(block("ink"))).toBeLessThan(html.indexOf(block("tangerine")));
+  });
+
+  it("never defaults to sun (caution) or red (stop)", async () => {
+    const html = await container.renderToString(Comparison, { props });
+    expect(html).not.toContain(block("sun"));
+    expect(html).not.toContain(block("red"));
   });
 
   it("offsets the two blocks by the same amount in opposite directions, keeping them equal height", async () => {
