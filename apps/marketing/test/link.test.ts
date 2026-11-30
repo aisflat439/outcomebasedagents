@@ -34,6 +34,18 @@ describe("Link", () => {
     expect(html).not.toContain('target="_blank"');
   });
 
+  it("turns red on hover, like The Sidewinder, with no highlight block", async () => {
+    const html = await render({ href: "/about" });
+    expect(html).toContain("hover:text-red");
+    expect(html).not.toMatch(/hover:bg-/);
+  });
+
+  it("turns sun on hover when it sits on a dark block", async () => {
+    const html = await render({ href: "/about", tone: "paper" });
+    expect(html).toContain("hover:text-sun");
+    expect(html).not.toMatch(/hover:bg-/);
+  });
+
   it("is shown on the kitchen sink", async () => {
     const html = await container.renderToString(KitchenSink);
     expect(html).toContain('data-kitchen-sink-section="Link"');

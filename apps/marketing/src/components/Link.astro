@@ -17,12 +17,11 @@ const isExternal =
   href={href}
   {...isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {}}
   class:list={[
-    "underline decoration-[0.12em] underline-offset-[0.2em]",
-    "hover:bg-sun hover:text-ink hover:decoration-ink",
-    "focus-visible:outline-4 focus-visible:outline-offset-4",
+    "underline decoration-1 underline-offset-[0.2em]",
+    "focus-visible:outline-2 focus-visible:outline-offset-4",
     tone === "ink"
-      ? "text-ink decoration-ink focus-visible:outline-ink"
-      : "text-paper decoration-paper focus-visible:outline-paper",
+      ? "text-ink decoration-ink hover:text-red hover:decoration-red focus-visible:text-red focus-visible:outline-red"
+      : "text-paper decoration-paper hover:text-sun hover:decoration-sun focus-visible:text-sun focus-visible:outline-sun",
     className,
   ]}
   {...rest}><slot /></a
