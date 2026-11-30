@@ -1,0 +1,32 @@
+---
+import { block, type ColorName } from "../foundations.ts";
+
+interface Props {
+  quote: string;
+  name: string;
+  role?: string;
+  color?: ColorName;
+}
+
+const { quote, name, role, color = "red" } = Astro.props;
+---
+
+<figure class="relative overflow-hidden px-gutter py-section" style={block(color)}>
+  <span aria-hidden="true" class="absolute -top-[0.15em] left-gutter font-display text-[clamp(10rem,30vw,22rem)] leading-none opacity-30">
+    “
+  </span>
+  <blockquote class="relative max-w-4xl">
+    <p class="font-display text-headline uppercase">{quote}</p>
+  </blockquote>
+  <figcaption class="relative mt-8 text-caption uppercase tracking-[0.2em]">
+    <span class="font-semibold">{name}</span>
+    {
+      role && (
+        <>
+          <span aria-hidden="true"> · </span>
+          <span data-role>{role}</span>
+        </>
+      )
+    }
+  </figcaption>
+</figure>
