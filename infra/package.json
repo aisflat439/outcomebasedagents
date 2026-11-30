@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "cdk": "cdk",
-    "deploy:aws": "pnpm --filter marketing build && cdk deploy --all --require-approval never"
+    "deploy:aws": "pnpm --filter marketing build && cdk deploy --all --require-approval never",
+    "test": "vitest run"
   },
   "dependencies": {
     "aws-cdk-lib": "^2.278.0",
@@ -14,6 +15,7 @@
     "@types/node": "^22.20.7",
     "aws-cdk": "^2.1149.0",
     "tsx": "^4.23.15",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
   }
 }

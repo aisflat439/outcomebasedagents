@@ -12,8 +12,12 @@ import type { Construct } from "constructs";
 const siteDir = fileURLToPath(new URL("../../apps/marketing/dist", import.meta.url));
 const domainName = "outcomebasedagents.com";
 
+export interface MarketingStackProps extends StackProps {
+  siteDir?: string;
+}
+
 export class MarketingStack extends Stack {
-  constructor(scope: Construct, id: string, props?: StackProps) {
+  constructor(scope: Construct, id: string, props: MarketingStackProps = {}) {
     super(scope, id, props);
 
     const bucket = new s3.Bucket(this, "Site", {
@@ -41,7 +45,7 @@ export class MarketingStack extends Stack {
     });
 
     new s3deploy.BucketDeployment(this, "Deploy", {
-      sources: [s3deploy.Source.asset(siteDir)],
+      sources: [s3deploy.Source.asset(props.siteDir ?? siteDir)],
       destinationBucket: bucket,
       distribution,
       distributionPaths: ["/*"],
