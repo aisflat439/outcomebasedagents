@@ -7,6 +7,7 @@ export type Status = "held" | "missed" | "inconclusive" | "waiting";
 interface Props {
   status: Status;
   detail?: string;
+  size?: "md" | "sm";
   class?: string;
 }
 
@@ -17,9 +18,9 @@ const looks: Record<Status, { label: string; color: ColorName; solid?: boolean; 
   waiting: { label: "Waiting", color: "ink", dashed: true },
 };
 
-const { status, detail, class: className } = Astro.props;
+const { status, detail, size, class: className } = Astro.props;
 ---
 
 <span data-status={status} class:list={["inline-block", className]}>
-  <Badge {...looks[status]} detail={detail} />
+  <Badge {...looks[status]} detail={detail} size={size} />
 </span>

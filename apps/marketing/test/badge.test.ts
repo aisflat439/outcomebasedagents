@@ -40,6 +40,13 @@ describe("Badge, after Blue Note's label on Midnight Blue", () => {
   });
 });
 
+describe("Badge size", () => {
+  it("has a small size for narrow spaces", async () => {
+    const html = await badge({ label: "Missed", color: "red", size: "sm" });
+    expect(html).toMatch(/data-badge[^>]*class="[^"]*text-\[0\.6875rem\]/);
+  });
+});
+
 describe("StatusBadge", () => {
   it("names success as a role", () => {
     expect(roles.success).toBe("tiffany");
