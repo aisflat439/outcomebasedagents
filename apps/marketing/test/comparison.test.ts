@@ -51,6 +51,16 @@ describe("Comparison", () => {
     expect(down).toBe(up);
   });
 
+  it("staggers left and right by the same amount on phones, so both blocks are the same width", async () => {
+    const html = await container.renderToString(Comparison, { props });
+    const sides = [...html.matchAll(/<div[^>]*data-side="(left|right)"[^>]*class="([^"]*)"/g)];
+    const [left, right] = sides.map((m) => m[2]);
+    const pushedLeft = left.match(/(?:^|\s)mr-(\S+)/)?.[1];
+    const pushedRight = right.match(/(?:^|\s)ml-(\S+)/)?.[1];
+    expect(pushedLeft).toBeDefined();
+    expect(pushedLeft).toBe(pushedRight);
+  });
+
   it("separates items with thin rules", async () => {
     const html = await container.renderToString(Comparison, { props });
     expect(html).not.toMatch(/border-t-4/);
