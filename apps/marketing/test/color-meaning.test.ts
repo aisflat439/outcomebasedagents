@@ -23,6 +23,7 @@ describe("color meaning", () => {
       action: "cobalt",
       actionOnDark: "tiffany",
       go: "tangerine",
+      success: "tiffany",
       error: "red",
       warning: "sun",
     });

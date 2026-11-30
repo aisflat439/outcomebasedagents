@@ -23,6 +23,7 @@ export const roles = {
   action: "cobalt",
   actionOnDark: "tiffany",
   go: "tangerine",
+  success: "tiffany",
   error: "red",
   warning: "sun",
 } as const satisfies Record<string, ColorName>;
