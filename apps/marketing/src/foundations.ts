@@ -19,6 +19,14 @@ export function block(name: ColorName): string {
   return `background-color: var(--color-${name}); color: var(--color-${toneOf(name)});`;
 }
 
+export const roles = {
+  action: "cobalt",
+  actionOnDark: "tiffany",
+  go: "tangerine",
+  error: "red",
+  warning: "sun",
+} as const satisfies Record<string, ColorName>;
+
 export const brights: ColorName[] = ["tangerine", "sun", "tiffany", "magenta", "cobalt", "red"];
 
 export const fonts = [

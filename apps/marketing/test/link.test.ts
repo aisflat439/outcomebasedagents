@@ -34,15 +34,15 @@ describe("Link", () => {
     expect(html).not.toContain('target="_blank"');
   });
 
-  it("turns red on hover, like The Sidewinder, with no highlight block", async () => {
+  it("turns cobalt on hover, the color of trust and links, with no highlight block", async () => {
     const html = await render({ href: "/about" });
-    expect(html).toContain("hover:text-red");
+    expect(html).toContain("hover:text-cobalt");
     expect(html).not.toMatch(/hover:bg-/);
   });
 
-  it("turns sun on hover when it sits on a dark block", async () => {
+  it("turns tiffany on hover when it sits on a dark block", async () => {
     const html = await render({ href: "/about", tone: "paper" });
-    expect(html).toContain("hover:text-sun");
+    expect(html).toContain("hover:text-tiffany");
     expect(html).not.toMatch(/hover:bg-/);
   });
 

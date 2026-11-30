@@ -39,8 +39,8 @@ describe("Quote, after The Endless Summer's press quotes", () => {
     expect(html).not.toMatch(/border-[48]\b/);
   });
 
-  it("sets quotes in red by default and accepts another color", async () => {
-    expect(await render()).toContain("color: var(--color-red)");
+  it("sets quotes in cobalt by default and accepts another color", async () => {
+    expect(await render()).toContain("color: var(--color-cobalt)");
     expect(await render({ color: "magenta" })).toContain("color: var(--color-magenta)");
   });
 
