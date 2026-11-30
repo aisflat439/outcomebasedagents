@@ -1,0 +1,49 @@
+---
+import StatusStamp, { type Status } from "./StatusStamp.astro";
+
+interface Props {
+  issue: string;
+  window: string;
+  checked: string;
+  prediction: string;
+  observed: string;
+  status: Status;
+  from?: string;
+}
+
+const { issue, window, checked, prediction, observed, status, from = "The outcomes agent" } = Astro.props;
+
+const fields = [
+  ["Issue", issue],
+  ["Window", window],
+  ["Time checked", checked],
+];
+---
+
+<article class="relative max-w-3xl border border-ink bg-paper text-ink">
+  <header class="px-gutter pt-6 pb-4 text-center">
+    <p data-wordmark class="font-serif text-[clamp(2rem,5vw,3rem)] font-bold uppercase leading-none tracking-[0.18em]">
+      Outcome Wire
+    </p>
+    <p class="mt-1 text-[0.625rem] uppercase tracking-[0.25em]">The agent reports back</p>
+  </header>
+  <dl class="grid grid-cols-3 border-y border-ink text-left">
+    {
+      fields.map(([label, value]) => (
+        <div class="border-l border-ink px-3 py-2 first:border-l-0">
+          <dt class="text-[0.625rem] uppercase tracking-[0.2em]">{label}</dt>
+          <dd class="mt-0.5 font-mono text-[1rem] font-bold uppercase">{value}</dd>
+        </div>
+      ))
+    }
+  </dl>
+  <div data-message class="space-y-4 px-gutter py-6 font-mono text-[1.0625rem] uppercase leading-snug">
+    <p>Predicted: {prediction}. Stop.</p>
+    <p>Observed: {observed}. Stop.</p>
+    <p class="pt-2 text-right">{from}</p>
+    <StatusStamp status={status} class="sm:absolute sm:bottom-14 sm:right-[30%]" />
+  </div>
+  <footer class="border-t border-ink px-gutter py-2 font-mono text-[0.75rem] uppercase">
+    Paid straight wire · Time sent: {checked}
+  </footer>
+</article>

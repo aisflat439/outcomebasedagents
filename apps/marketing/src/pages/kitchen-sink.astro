@@ -14,6 +14,7 @@ import PosterFrame from "../components/PosterFrame.astro";
 import OutcomeMemo from "../components/OutcomeMemo.astro";
 import Pricing from "../components/Pricing.astro";
 import Quote from "../components/Quote.astro";
+import ResultCard from "../components/ResultCard.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import StatusStamp from "../components/StatusStamp.astro";
 import Steps from "../components/Steps.astro";
@@ -330,6 +331,30 @@ import Base from "../layouts/Base.astro";
       ifFails="Alert a human. Question whether resending is the real problem, or whether admins can't find the button."
       ifSucceeds="Close the experiment. Keep watching the outcome monthly."
     />
+  </Section>
+
+  <Section title="Result card" issue={111}>
+    <Label>After a 1955 Western Union telegram. The agent reports back.</Label>
+    <div class="grid gap-16 xl:grid-cols-2">
+      <ResultCard
+        issue="#482"
+        window="Nov 2 – Nov 16"
+        checked="9:00 A.M."
+        prediction="70 pct of expired invites recovered within 48 hours"
+        observed="72 pct. 41 of 57 cases"
+        status="held"
+      />
+      <div class="xl:mt-24">
+        <ResultCard
+          issue="#517"
+          window="Nov 9 – Nov 23"
+          checked="9:00 A.M."
+          prediction="Search clicks to the new guide double"
+          observed="Up 14 pct. Not double"
+          status="missed"
+        />
+      </div>
+    </div>
   </Section>
 
   <Section title="FAQ" issue={52}>
