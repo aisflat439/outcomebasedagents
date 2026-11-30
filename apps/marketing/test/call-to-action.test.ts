@@ -10,12 +10,23 @@ beforeAll(async () => {
   container = await AstroContainer.create();
 });
 
-const props = { headline: "Write your first prediction", cta: { label: "Get started", href: "/start" } };
+const props = { headline: "Predict it first", cta: { label: "Get started", href: "/start" } };
 
-describe("CallToAction", () => {
+describe("CallToAction, after West Side Story", () => {
   it("renders the headline as an h2", async () => {
     const html = await container.renderToString(CallToAction, { props });
-    expect(html).toMatch(/<h2[^>]*>\s*Write your first prediction\s*<\/h2>/);
+    expect(html).toMatch(/<h2[^>]*>[\s\S]*Predict[\s\S]*it[\s\S]*first[\s\S]*<\/h2>/);
+  });
+
+  it("stacks the headline one word per line", async () => {
+    const html = await container.renderToString(CallToAction, { props });
+    const words = [...html.matchAll(/data-word[^>]*>\s*([^<]+?)\s*</g)].map((m) => m[1]);
+    expect(words).toEqual(["Predict", "it", "first"]);
+  });
+
+  it("puts a tiny decorative figure in the empty space", async () => {
+    const html = await container.renderToString(CallToAction, { props });
+    expect(html).toMatch(/<svg[^>]*data-figure[^>]*aria-hidden="true"|<svg[^>]*aria-hidden="true"[^>]*data-figure/);
   });
 
   it("renders one button linking to the action", async () => {
@@ -24,8 +35,8 @@ describe("CallToAction", () => {
     expect(html.match(/<a /g)).toHaveLength(1);
   });
 
-  it("defaults to magenta and accepts another color", async () => {
-    expect(await container.renderToString(CallToAction, { props })).toContain(block("magenta"));
+  it("defaults to red and accepts another color", async () => {
+    expect(await container.renderToString(CallToAction, { props })).toContain(block("red"));
     expect(await container.renderToString(CallToAction, { props: { ...props, color: "sun" } })).toContain(block("sun"));
   });
 
