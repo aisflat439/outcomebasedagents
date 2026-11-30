@@ -1,0 +1,41 @@
+---
+import { block, brights, type ColorName } from "../foundations.ts";
+
+interface Props {
+  label: string;
+  items: { title: string; body: string; color?: ColorName }[];
+}
+
+const { label, items } = Astro.props;
+const button =
+  "cursor-pointer border-4 border-ink bg-paper px-5 py-2 font-display text-title uppercase leading-none text-ink hover:bg-sun focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-ink";
+---
+
+<section data-carousel aria-roledescription="carousel" aria-label={label}>
+  <ul>
+    {
+      items.map((item, i) => (
+        <li
+          data-carousel-item
+          aria-roledescription="slide"
+          aria-label={`${i + 1} of ${items.length}`}
+          class="flex min-h-80 flex-col justify-end p-gutter"
+          style={block(item.color ?? brights[i % brights.length])}
+        >
+          <h3 class="font-display text-headline uppercase">{item.title}</h3>
+          <p class="mt-3 max-w-xl text-title leading-snug">{item.body}</p>
+        </li>
+      ))
+    }
+  </ul>
+  <div data-carousel-controls hidden class="mt-4 flex items-center gap-4">
+    <button type="button" data-carousel-prev aria-label="Previous" class={button}>←</button>
+    <button type="button" data-carousel-next aria-label="Next" class={button}>→</button>
+    <p data-carousel-status aria-live="polite" class="text-caption uppercase tracking-[0.2em]"></p>
+  </div>
+</section>
+
+<script>
+  import { initCarousels } from "../scripts/carousel.ts";
+  initCarousels();
+</script>
