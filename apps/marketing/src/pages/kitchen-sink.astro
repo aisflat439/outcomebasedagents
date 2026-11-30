@@ -2,6 +2,7 @@
 import Label from "../components/kitchen-sink/Label.astro";
 import Section from "../components/kitchen-sink/Section.astro";
 import Button from "../components/Button.astro";
+import Comparison from "../components/Comparison.astro";
 import FeatureGrid from "../components/FeatureGrid.astro";
 import Header from "../components/Header.astro";
 import Hero from "../components/Hero.astro";
@@ -228,5 +229,16 @@ import Base from "../layouts/Base.astro";
         ]}
       />
     </div>
+  </Section>
+
+  <Section title="Comparison" issue={48}>
+    <Label>Defaults: ink left, tangerine right</Label>
+    <Comparison
+      left={{ title: "Check afterward", items: ["Build the feature", "Tests pass", "Ship it", "Hope it helped"] }}
+      right={{
+        title: "Predict first",
+        items: ["Write the outcome", "Predict what you'll see", "Run the experiment", "Know if it held"],
+      }}
+    />
   </Section>
 </Base>

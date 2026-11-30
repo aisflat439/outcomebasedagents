@@ -1,0 +1,35 @@
+---
+import { block, type ColorName } from "../foundations.ts";
+
+interface Side {
+  title: string;
+  items: string[];
+  color?: ColorName;
+}
+
+interface Props {
+  left: Side;
+  right: Side;
+}
+
+const { left, right } = Astro.props;
+const sides = [
+  { ...left, color: left.color ?? "ink" },
+  { ...right, color: right.color ?? "tangerine" },
+];
+---
+
+<div class="grid md:grid-cols-2">
+  {
+    sides.map((side) => (
+      <div class="p-gutter py-12" style={block(side.color)}>
+        <h3 class="font-display text-headline uppercase">{side.title}</h3>
+        <ul class="mt-8 space-y-4">
+          {side.items.map((item) => (
+            <li class="border-t-4 border-current pt-3 text-title leading-snug">{item}</li>
+          ))}
+        </ul>
+      </div>
+    ))
+  }
+</div>
