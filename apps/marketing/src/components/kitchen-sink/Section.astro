@@ -1,0 +1,14 @@
+---
+interface Props {
+  title: string;
+  issue: number;
+}
+
+const { title, issue } = Astro.props;
+---
+
+<section class="border-t-8 border-ink px-gutter py-16" data-kitchen-sink-section={title}>
+  <p class="font-body text-caption uppercase tracking-[0.2em]">#{issue}</p>
+  <h2 class="mb-10 font-display text-headline uppercase">{title}</h2>
+  <slot />
+</section>
