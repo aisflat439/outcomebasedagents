@@ -16,6 +16,8 @@ export function block(name: ColorName): string {
   return `background-color: var(--color-${color.name}); color: var(--color-${color.on});`;
 }
 
+export const brights: ColorName[] = ["tangerine", "sun", "tiffany", "magenta", "cobalt", "red"];
+
 export const typeScale = [
   { name: "poster", font: "display", use: "One per page. The hero." },
   { name: "headline", font: "display", use: "Section headings." },
