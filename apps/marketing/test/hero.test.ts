@@ -1,7 +1,7 @@
 import { experimental_AstroContainer as AstroContainer } from "astro/container";
 import { beforeAll, describe, expect, it } from "vitest";
 import Hero from "../src/components/Hero.astro";
-import { block } from "../src/foundations.ts";
+import { block, toneOf } from "../src/foundations.ts";
 import KitchenSink from "../src/pages/kitchen-sink.astro";
 
 let container: AstroContainer;
@@ -19,6 +19,13 @@ describe("block()", () => {
 
   it("pairs a light color with ink text", () => {
     expect(block("sun")).toBe("background-color: var(--color-sun); color: var(--color-ink);");
+  });
+});
+
+describe("toneOf()", () => {
+  it("returns the readable text color for a background", () => {
+    expect(toneOf("cobalt")).toBe("paper");
+    expect(toneOf("sun")).toBe("ink");
   });
 });
 

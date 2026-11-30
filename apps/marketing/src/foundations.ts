@@ -11,9 +11,12 @@ export const colors = [
 
 export type ColorName = (typeof colors)[number]["name"];
 
+export function toneOf(name: ColorName): "ink" | "paper" {
+  return colors.find((c) => c.name === name)!.on;
+}
+
 export function block(name: ColorName): string {
-  const color = colors.find((c) => c.name === name)!;
-  return `background-color: var(--color-${color.name}); color: var(--color-${color.on});`;
+  return `background-color: var(--color-${name}); color: var(--color-${toneOf(name)});`;
 }
 
 export const brights: ColorName[] = ["tangerine", "sun", "tiffany", "magenta", "cobalt", "red"];

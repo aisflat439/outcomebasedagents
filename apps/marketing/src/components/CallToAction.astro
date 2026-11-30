@@ -1,0 +1,18 @@
+---
+import { block, toneOf, type ColorName } from "../foundations.ts";
+import Button from "./Button.astro";
+
+interface Props {
+  headline: string;
+  cta: { label: string; href: string };
+  color?: ColorName;
+}
+
+const { headline, cta, color = "magenta" } = Astro.props;
+const tone = toneOf(color);
+---
+
+<section class="flex flex-wrap items-end justify-between gap-10 px-gutter py-section" style={block(color)}>
+  <h2 class="max-w-4xl font-display text-headline uppercase">{headline}</h2>
+  <Button href={cta.href} tone={tone}>{cta.label}</Button>
+</section>

@@ -2,6 +2,7 @@
 import Label from "../components/kitchen-sink/Label.astro";
 import Section from "../components/kitchen-sink/Section.astro";
 import Button from "../components/Button.astro";
+import CallToAction from "../components/CallToAction.astro";
 import Carousel from "../components/Carousel.astro";
 import Comparison from "../components/Comparison.astro";
 import FAQ from "../components/FAQ.astro";
@@ -308,6 +309,19 @@ import Base from "../layouts/Base.astro";
             answer: "The agent tells a human and asks which choice to question. It doesn't quietly retry until it passes.",
           },
         ]}
+      />
+    </div>
+  </Section>
+
+  <Section title="Call-to-action band" issue={53}>
+    <Label>color="magenta" (default)</Label>
+    <CallToAction headline="Write your first prediction" cta={{ label: "Get started", href: "/kitchen-sink" }} />
+    <div class="mt-10">
+      <Label>color="sun"</Label>
+      <CallToAction
+        color="sun"
+        headline="Know if it worked"
+        cta={{ label: "See how", href: "/kitchen-sink" }}
       />
     </div>
   </Section>
