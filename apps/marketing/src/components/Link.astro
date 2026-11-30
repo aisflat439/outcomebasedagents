@@ -1,0 +1,29 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"a"> {
+  href: string;
+  tone?: "ink" | "paper";
+}
+
+const { href, tone = "ink", class: className, ...rest } = Astro.props;
+
+const ourDomain = "outcomebasedagents.com";
+const isExternal =
+  /^https?:\/\//.test(href) && new URL(href).hostname.replace(/^www\./, "") !== ourDomain;
+---
+
+<a
+  href={href}
+  {...isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {}}
+  class:list={[
+    "underline decoration-[0.12em] underline-offset-[0.2em]",
+    "hover:bg-sun hover:text-ink hover:decoration-ink",
+    "focus-visible:outline-4 focus-visible:outline-offset-4",
+    tone === "ink"
+      ? "text-ink decoration-ink focus-visible:outline-ink"
+      : "text-paper decoration-paper focus-visible:outline-paper",
+    className,
+  ]}
+  {...rest}><slot /></a
+>
