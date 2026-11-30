@@ -1,38 +1,46 @@
 ---
-import { block, brights, type ColorName } from "../foundations.ts";
+import { block } from "../foundations.ts";
 
 interface Props {
   label: string;
-  items: { title: string; body: string; color?: ColorName }[];
+  items: { title: string; body: string; kicker?: string }[];
 }
 
 const { label, items } = Astro.props;
 const button =
-  "cursor-pointer border-4 border-ink bg-paper px-5 py-2 font-display text-title uppercase leading-none text-ink hover:bg-sun focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-ink";
+  "cursor-pointer whitespace-nowrap border border-paper px-3 py-1.5 font-body text-caption font-semibold uppercase tracking-[0.2em] text-paper hover:text-sun hover:border-sun focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sun";
 ---
 
-<section data-carousel aria-roledescription="carousel" aria-label={label}>
-  <ul>
+<section
+  data-carousel
+  aria-roledescription="carousel"
+  aria-label={label}
+  class="grid min-h-[34rem] grid-cols-1 p-gutter md:grid-cols-[1fr_auto]"
+  style={block("ink")}
+>
+  <div data-carousel-controls hidden class="order-2 flex items-end gap-3 pt-10 md:order-1">
+    <button type="button" data-carousel-prev aria-label="Previous" class={button}>← Prev</button>
+    <button type="button" data-carousel-next aria-label="Next" class={button}>Next →</button>
+    <p data-carousel-status aria-live="polite" class="ml-2 whitespace-nowrap text-caption uppercase tracking-[0.2em] text-tiffany"></p>
+  </div>
+  <ul data-carousel-column class="order-1 w-full justify-self-end md:order-2 md:w-[22rem]">
     {
       items.map((item, i) => (
-        <li
-          data-carousel-item
-          aria-roledescription="slide"
-          aria-label={`${i + 1} of ${items.length}`}
-          class="flex min-h-80 flex-col justify-end p-gutter"
-          style={block(item.color ?? brights[i % brights.length])}
-        >
-          <h3 class="font-display text-headline uppercase">{item.title}</h3>
-          <p class="mt-3 max-w-xl text-title leading-snug">{item.body}</p>
+        <li data-carousel-item aria-roledescription="slide" aria-label={`${i + 1} of ${items.length}`} class="pt-16 md:pt-24">
+          {item.kicker && (
+            <p data-kicker class="font-display text-[1.75rem] uppercase leading-none tracking-wide text-paper">
+              {item.kicker}
+            </p>
+          )}
+          <h3 class="font-display text-[clamp(4rem,9vw,6.5rem)] uppercase leading-[0.9] text-paper">{item.title}</h3>
+          <p class="mt-4 font-display text-[1.75rem] uppercase leading-[1.05] tracking-wide text-sun">{item.body}</p>
+          <p data-catalog class="mt-6 font-display text-[1.5rem] uppercase leading-none tracking-wide text-tiffany">
+            OBA {4001 + i}
+          </p>
         </li>
       ))
     }
   </ul>
-  <div data-carousel-controls hidden class="mt-4 flex items-center gap-4">
-    <button type="button" data-carousel-prev aria-label="Previous" class={button}>←</button>
-    <button type="button" data-carousel-next aria-label="Next" class={button}>→</button>
-    <p data-carousel-status aria-live="polite" class="text-caption uppercase tracking-[0.2em]"></p>
-  </div>
 </section>
 
 <script>

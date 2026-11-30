@@ -272,14 +272,14 @@ import Base from "../layouts/Base.astro";
   </Section>
 
   <Section title="Carousel" issue={50}>
-    <Label>Click the arrows, or focus a button and use ← →. Changes instantly.</Label>
+    <Label>After Somethin' Else. Use the buttons, or focus one and press ← →. Changes instantly.</Label>
     <Carousel
       label="What the agent watches"
       items={[
-        { title: "Pull requests", body: "We changed something, and we expect this to happen." },
-        { title: "Blog posts", body: "We published this, and we expect search traffic to follow." },
-        { title: "Tickets", body: "We fixed this bug, and we expect support to hear about it less." },
-        { title: "Releases", body: "We shipped this, and we expect people to use it." },
+        { kicker: "It watches", title: "Pull requests", body: "We changed this. We expect that." },
+        { kicker: "It watches", title: "Blog posts", body: "We published this. We expect readers." },
+        { kicker: "It watches", title: "Tickets", body: "We fixed this. We expect fewer of them." },
+        { kicker: "It watches", title: "Releases", body: "We shipped this. We expect people to use it." },
       ]}
     />
   </Section>
