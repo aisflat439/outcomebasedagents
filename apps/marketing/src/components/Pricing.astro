@@ -1,0 +1,53 @@
+---
+import { block, colors, type ColorName } from "../foundations.ts";
+import Button from "./Button.astro";
+
+interface Plan {
+  name: string;
+  price: string;
+  period?: string;
+  features: string[];
+  cta: { label: string; href: string };
+  featured?: boolean;
+  color?: ColorName;
+}
+
+interface Props {
+  plans: Plan[];
+}
+
+const { plans } = Astro.props;
+---
+
+<ul class="grid gap-6 md:auto-cols-fr md:grid-flow-col">
+  {
+    plans.map((plan) => {
+      const color = plan.color ?? (plan.featured ? "cobalt" : "paper");
+      const tone = colors.find((c) => c.name === color)!.on;
+      return (
+        <li data-plan={plan.name} data-featured={plan.featured || undefined} class="flex flex-col border-8 border-ink p-gutter" style={block(color)}>
+          {plan.featured && (
+            <p class="mb-4 self-start bg-sun px-3 py-1 text-caption font-semibold uppercase tracking-[0.2em] text-ink">
+              Recommended
+            </p>
+          )}
+          <h3 class="font-display text-headline uppercase">{plan.name}</h3>
+          <p class="mt-4">
+            <span class="font-display text-headline">{plan.price}</span>
+            {plan.period && <span class="ml-2 text-caption uppercase tracking-[0.2em]">{plan.period}</span>}
+          </p>
+          <ul class="mt-8 mb-10 flex-1 space-y-3">
+            {plan.features.map((feature) => (
+              <li class="border-t-4 border-current pt-2">{feature}</li>
+            ))}
+          </ul>
+          <div>
+            <Button href={plan.cta.href} tone={tone}>
+              {plan.cta.label}
+            </Button>
+          </div>
+        </li>
+      );
+    })
+  }
+</ul>
