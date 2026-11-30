@@ -1,6 +1,4 @@
 ---
-import SectionHeading from "../SectionHeading.astro";
-
 interface Props {
   title: string;
   issue: number;
@@ -13,7 +11,10 @@ const id = title
   .replace(/^-|-$/g, "");
 ---
 
-<section id={id} class="border-t-8 border-ink px-gutter py-16" data-kitchen-sink-section={title}>
-  <SectionHeading kicker={`#${issue}`} title={title} />
+<section id={id} class="px-gutter pt-10 pb-20" data-kitchen-sink-section={title}>
+  <div data-kitchen-sink-label class="mb-10 flex items-baseline justify-between border-t border-ink pt-3">
+    <h2 class="font-body text-caption font-semibold uppercase tracking-[0.25em]">{title}</h2>
+    <span class="text-caption tracking-[0.2em]">#{issue}</span>
+  </div>
   <slot />
 </section>

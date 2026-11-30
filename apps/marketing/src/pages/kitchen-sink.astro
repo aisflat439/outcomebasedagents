@@ -178,14 +178,14 @@ import Base from "../layouts/Base.astro";
   </Section>
 
   <Section title="Section heading" issue={43}>
-    <div class="grid gap-10 sm:grid-cols-2">
-      <div class="bg-tiffany p-gutter text-ink">
-        <Label>With kicker · left</Label>
-        <SectionHeading kicker="Chapter one" title="How it works" />
+    <div class="space-y-16">
+      <div>
+        <Label>Defaults: cobalt, magenta small word, with kicker</Label>
+        <SectionHeading kicker="Chapter one · predict, experiment, result" small="how it" title="works" />
       </div>
-      <div class="bg-red p-gutter text-paper">
-        <Label>No kicker · center · h3</Label>
-        <SectionHeading title="Pricing" level="h3" align="center" />
+      <div>
+        <Label>color="red" accent="ink" · h3</Label>
+        <SectionHeading small="plans &" title="pricing" color="red" accent="ink" level="h3" />
       </div>
     </div>
   </Section>
