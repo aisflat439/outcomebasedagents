@@ -4,6 +4,7 @@
 @import "@fontsource-variable/fraunces/full.css";
 @import "@fontsource/courier-prime/400.css";
 @import "@fontsource/courier-prime/700.css";
+@import "@fontsource-variable/oswald";
 
 @theme static {
   --color-*: initial;
@@ -20,6 +21,7 @@
   --font-serif: "Fraunces Variable", "Cooper", Georgia, serif;
   --font-body: "Jost Variable", "Futura", sans-serif;
   --font-mono: "Courier Prime", "Courier New", monospace;
+  --font-condensed: "Oswald Variable", "Helvetica Neue Condensed", sans-serif;
 
   --text-poster: clamp(4.5rem, 14vw, 11rem);
   --text-poster--line-height: 0.88;

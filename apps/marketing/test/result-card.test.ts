@@ -9,9 +9,9 @@ let html: string;
 const props = {
   issue: "#482",
   window: "Nov 2 – Nov 16",
-  checked: "9:00 A.M.",
-  prediction: "70 pct of expired invites recovered within 48 hours",
-  observed: "72 pct. 41 of 57 cases",
+  observed: "72%",
+  measure: "of expired invites recovered without support",
+  predicted: "70%",
   status: "held",
 };
 
@@ -20,25 +20,35 @@ beforeAll(async () => {
   html = await container.renderToString(ResultCard, { props });
 });
 
-describe("ResultCard, after a Western Union telegram", () => {
-  it("carries the wire's wordmark", () => {
-    expect(html).toMatch(/data-wordmark[^>]*>\s*Outcome Wire\s*</);
+describe("ResultCard, after One-Eyed Jacks", () => {
+  it("bills the issue and window in condensed caps", () => {
+    expect(html).toMatch(/data-billing[^>]*class="[^"]*\buppercase\b[\s\S]*#482[\s\S]*Nov 2 – Nov 16/);
   });
 
-  it("fills the ruled header fields", () => {
-    for (const [label, value] of [["Issue", "#482"], ["Window", "Nov 2 – Nov 16"], ["Time checked", "9:00 A.M."]]) {
-      expect(html).toMatch(new RegExp(`${label}[\\s\\S]*?${value}`));
-    }
+  it("sets the observed result huge, like the title", () => {
+    expect(html).toMatch(/data-observed[^>]*class="[^"]*\bfont-display\b[^"]*"[^>]*>\s*72%\s*</);
+    expect(html).toContain("of expired invites recovered without support");
   });
 
-  it("types the prediction and the observation, each ending in STOP", () => {
-    expect(html).toMatch(/Predicted:[\s\S]*70 pct of expired invites recovered within 48 hours\. Stop\./);
-    expect(html).toMatch(/Observed:[\s\S]*72 pct\. 41 of 57 cases\. Stop\./);
-    expect(html).toMatch(/data-message[^>]*class="[^"]*\bfont-mono\b[^"]*\buppercase\b/);
+  it("says what was predicted", () => {
+    expect(html).toMatch(/Predicted\s*70%/);
   });
 
-  it("stamps the result", () => {
-    expect(html).toContain('data-status="held"');
+  it("stacks the column one word per line in the thin condensed face", () => {
+    const words = [...html.matchAll(/data-word[^>]*>\s*([^<]+?)\s*</g)].map((m) => m[1]);
+    expect(words).toEqual(["The", "prediction", "that", "held"]);
+    expect(html).toMatch(/data-column[^>]*class="[^"]*\bfont-condensed\b/);
+  });
+
+  it("words the column for each status", async () => {
+    const missed = await container.renderToString(ResultCard, { props: { ...props, status: "missed" } });
+    expect(missed).toMatch(/data-word[^>]*>\s*missed\s*</);
+    const waiting = await container.renderToString(ResultCard, { props: { ...props, status: "waiting" } });
+    expect(waiting).toMatch(/data-word[^>]*>\s*still\s*</);
+  });
+
+  it("puts the status badge at the foot of the column", () => {
+    expect(html).toMatch(/data-column[\s\S]*data-status="held"/);
   });
 
   it("is shown on the kitchen sink", async () => {

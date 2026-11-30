@@ -66,6 +66,7 @@ import { nav } from "../site.ts";
                 f.name === "serif" && "font-serif font-bold",
                 f.name === "body" && "font-body",
                 f.name === "mono" && "font-mono",
+                f.name === "condensed" && "font-condensed font-extralight",
               ]}
             >
               guess who's coming
@@ -332,27 +333,25 @@ import { nav } from "../site.ts";
     />
   </Section>
 
-  <Section title="Result card" issue={111}>
-    <Label>After a 1955 Western Union telegram. The agent reports back.</Label>
-    <div class="grid gap-16 xl:grid-cols-2">
+  <Section title="Result card" issue={126}>
+    <Label>After One-Eyed Jacks: the result huge, a narrow column of tall thin type beside it</Label>
+    <div class="space-y-24">
       <ResultCard
         issue="#482"
         window="Nov 2 – Nov 16"
-        checked="9:00 A.M."
-        prediction="70 pct of expired invites recovered within 48 hours"
-        observed="72 pct. 41 of 57 cases"
+        observed="72%"
+        measure="of expired invites recovered without support"
+        predicted="70%"
         status="held"
       />
-      <div class="xl:mt-24">
-        <ResultCard
-          issue="#517"
-          window="Nov 9 – Nov 23"
-          checked="9:00 A.M."
-          prediction="Search clicks to the new guide double"
-          observed="Up 14 pct. Not double"
-          status="missed"
-        />
-      </div>
+      <ResultCard
+        issue="#517"
+        window="Nov 9 – Nov 23"
+        observed="+14%"
+        measure="search clicks to the new guide"
+        predicted="+100%"
+        status="missed"
+      />
     </div>
   </Section>
 

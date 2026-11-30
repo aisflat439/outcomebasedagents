@@ -7,10 +7,11 @@ interface Props {
   solid?: boolean;
   dashed?: boolean;
   detail?: string;
+  size?: "md" | "sm";
   class?: string;
 }
 
-const { label, color = "ink", solid = false, dashed = false, detail, class: className } = Astro.props;
+const { label, color = "ink", solid = false, dashed = false, detail, size = "md", class: className } = Astro.props;
 
 const inks: Record<ColorName, string> = {
   paper: "border-paper text-paper",
@@ -28,7 +29,8 @@ const inks: Record<ColorName, string> = {
   <span
     data-badge
     class:list={[
-      "inline-block rounded-full border-2 px-4 py-1 font-body text-[0.9375rem] font-semibold uppercase leading-none tracking-[0.2em]",
+      "inline-block rounded-full border-2 py-1 font-body font-semibold uppercase leading-none",
+      size === "sm" ? "px-2.5 text-[0.6875rem] tracking-[0.12em]" : "px-4 text-[0.9375rem] tracking-[0.2em]",
       dashed && "border-dashed",
       solid ? inks.ink : inks[color],
     ]}
