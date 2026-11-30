@@ -46,6 +46,15 @@ describe("OutcomeAnatomy, after Anatomy of a Murder", () => {
     expect(html).toMatch(/data-cast[^>]*class="[^"]*\bml-/);
   });
 
+  it("staggers the two blocks by the same amount on phones, so they're the same width", () => {
+    const title = html.match(/<div[^>]*data-title-block[^>]*class="([^"]*)"|<div[^>]*class="([^"]*)"[^>]*data-title-block/)!;
+    const cast = html.match(/<div[^>]*data-cast[^>]*class="([^"]*)"/)!;
+    const pushedLeft = (title[1] ?? title[2]).match(/(?:^|\s)mr-(\S+)/)?.[1];
+    const pushedRight = cast[1].match(/(?:^|\s)ml-(\S+)/)?.[1];
+    expect(pushedLeft).toBeDefined();
+    expect(pushedLeft).toBe(pushedRight);
+  });
+
   it("credits the agent as the judge", () => {
     expect(html).toMatch(/and the outcomes agent as the judge/);
   });
