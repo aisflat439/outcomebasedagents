@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 560" role="img" aria-label="A sun over three waves">
+  <rect width="400" height="560" fill="#ee6a24"/>
+  <circle cx="200" cy="230" r="150" fill="#f7c531"/>
+  <path d="M0 330 Q100 290 200 330 T400 330 V560 H0 Z" fill="#d1306f"/>
+  <path d="M0 390 Q100 350 200 390 T400 390 V560 H0 Z" fill="#1e4e9a"/>
+  <path d="M0 450 Q100 410 200 450 T400 450 V560 H0 Z" fill="#1b1a17"/>
+  <text x="200" y="525" fill="#f3e9d2" font-family="Anton, Impact, sans-serif" font-size="40" text-anchor="middle" letter-spacing="2">THE PERFECT WAVE</text>
+</svg>
