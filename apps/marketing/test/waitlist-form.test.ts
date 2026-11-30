@@ -25,14 +25,24 @@ describe("WaitlistForm, rendered on the server", () => {
     expect(html).toMatch(/<div[^>]*data-success[^>]*hidden/);
   });
 
-  it("looks like a business reply card", () => {
-    expect(html).toMatch(/Join the waitlist/);
-    expect(html).toMatch(/Permit No\. 4001/);
-    expect(html).toMatch(/No postage necessary/);
+  it("stacks the copy after The Apartment, one phrase per line", () => {
+    const words = [...html.matchAll(/data-word[^>]*>\s*([^<]+?)\s*</g)].map((m) => m[1]);
+    expect(words[0]).toBe("Waitlist-wise,");
+    expect(words.at(-1)).toBe("otherwise-wise!");
+    expect(html).toMatch(/data-name[^>]*>\s*“Outcome Based Agents”\s*</);
   });
 
-  it("submits with a Mail it button", () => {
-    expect(html).toMatch(/<button[^>]*type="submit"[^>]*>\s*Mail it\s*<\/button>/);
+  it("puts the field inside a white oval tag", () => {
+    expect(html).toMatch(/data-tag[^>]*class="[^"]*\brounded-\[50%\][^"]*\bbg-paper\b[\s\S]*waitlist-email/);
+    expect(html).toMatch(/data-tag[\s\S]*a prediction-first production/);
+  });
+
+  it("hangs the tag from a decorative key and chain", () => {
+    expect(html).toMatch(/<svg[^>]*data-key[^>]*aria-hidden="true"|<svg[^>]*aria-hidden="true"[^>]*data-key/);
+  });
+
+  it("submits with a Get the key button", () => {
+    expect(html).toMatch(/<button[^>]*type="submit"[^>]*>\s*Get the key\s*<\/button>/);
   });
 
   it("is shown on the kitchen sink", async () => {
