@@ -8,11 +8,35 @@ interface Props {
   color?: ColorName;
 }
 
-const { headline, cta, color = "magenta" } = Astro.props;
+const { headline, cta, color = "red" } = Astro.props;
+const words = headline.split(/\s+/);
 const tone = toneOf(color);
+const figure = tone === "paper" ? "paper" : "ink";
 ---
 
-<section class="flex flex-wrap items-end justify-between gap-10 px-gutter py-section" style={block(color)}>
-  <h2 class="max-w-4xl font-display text-headline uppercase">{headline}</h2>
-  <Button href={cta.href} tone={tone}>{cta.label}</Button>
+<section class="relative grid min-h-[40rem] p-gutter" style={block(color)}>
+  <svg
+    data-figure
+    aria-hidden="true"
+    viewBox="0 0 80 64"
+    class="absolute right-[12%] top-[14%] w-16 sm:w-20"
+    style={`color: var(--color-${figure});`}
+  >
+    <circle cx="49" cy="9" r="6" fill="currentColor"></circle>
+    <g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M46 18 L38 38"></path>
+      <path d="M45 21 L62 6"></path>
+      <path d="M44 22 L27 15"></path>
+      <path d="M38 38 L62 46"></path>
+      <path d="M38 38 L12 37"></path>
+    </g>
+  </svg>
+  <div class="self-end">
+    <h2 class="font-display text-[clamp(5rem,15vw,12rem)] uppercase leading-[0.9] text-ink">
+      {words.map((word) => <span data-word class="block">{word}</span>)}
+    </h2>
+    <div class="mt-10">
+      <Button href={cta.href} tone={tone} variant="secondary">{cta.label}</Button>
+    </div>
+  </div>
 </section>
