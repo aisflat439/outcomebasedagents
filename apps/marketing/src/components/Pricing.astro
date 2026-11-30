@@ -1,5 +1,5 @@
 ---
-import { block, colors, type ColorName } from "../foundations.ts";
+import { block, toneOf, type ColorName } from "../foundations.ts";
 import Button from "./Button.astro";
 
 interface Plan {
@@ -23,7 +23,7 @@ const { plans } = Astro.props;
   {
     plans.map((plan) => {
       const color = plan.color ?? (plan.featured ? "cobalt" : "paper");
-      const tone = colors.find((c) => c.name === color)!.on;
+      const tone = toneOf(color);
       return (
         <li data-plan={plan.name} data-featured={plan.featured || undefined} class="flex flex-col border-8 border-ink p-gutter" style={block(color)}>
           {plan.featured && (

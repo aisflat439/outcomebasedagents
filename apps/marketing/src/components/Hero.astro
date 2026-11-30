@@ -1,5 +1,5 @@
 ---
-import { block, colors, type ColorName } from "../foundations.ts";
+import { block, toneOf, type ColorName } from "../foundations.ts";
 import Button from "./Button.astro";
 
 interface Props {
@@ -12,7 +12,7 @@ interface Props {
 
 const { headline, line, cta, color = "tangerine", level = "h1" } = Astro.props;
 const Heading = level;
-const tone = colors.find((c) => c.name === color)!.on;
+const tone = toneOf(color);
 const sun = color === "sun" ? "tangerine" : "sun";
 ---
 
