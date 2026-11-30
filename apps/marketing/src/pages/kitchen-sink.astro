@@ -206,30 +206,18 @@ import Base from "../layouts/Base.astro";
   </Section>
 
   <Section title="Poster frame" issue={45}>
-    <div class="grid gap-10 sm:grid-cols-3">
+    <div class="grid items-start gap-16 sm:grid-cols-3">
       <div>
-        <Label>color="ink" (default), with caption</Label>
-        <PosterFrame
-          src="/kitchen-sink/perfect-wave.svg"
-          alt="A yellow sun over magenta, blue, and black waves on orange"
-          caption="After The Endless Summer, 1966"
-        />
+        <Label>Thin ink line, rounded corners, with caption</Label>
+        <PosterFrame src="/kitchen-sink/perfect-wave.svg" alt="A yellow sun over magenta, blue, and black waves on orange" caption="After The Endless Summer, 1966" />
       </div>
-      <div>
-        <Label>color="tiffany"</Label>
-        <PosterFrame
-          src="/kitchen-sink/perfect-wave.svg"
-          alt="A yellow sun over magenta, blue, and black waves on orange"
-          color="tiffany"
-        />
+      <div class="sm:mt-24">
+        <Label>tilt, after Charade</Label>
+        <PosterFrame src="/kitchen-sink/perfect-wave.svg" alt="A yellow sun over magenta, blue, and black waves on orange" tilt />
       </div>
-      <div>
+      <div class="sm:mt-8">
         <Label>color="red"</Label>
-        <PosterFrame
-          src="/kitchen-sink/perfect-wave.svg"
-          alt="A yellow sun over magenta, blue, and black waves on orange"
-          color="red"
-        />
+        <PosterFrame src="/kitchen-sink/perfect-wave.svg" alt="A yellow sun over magenta, blue, and black waves on orange" color="red" />
       </div>
     </div>
   </Section>
