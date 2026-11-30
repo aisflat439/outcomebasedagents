@@ -3,8 +3,9 @@ import Label from "../components/kitchen-sink/Label.astro";
 import Section from "../components/kitchen-sink/Section.astro";
 import Button from "../components/Button.astro";
 import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
 import Link from "../components/Link.astro";
-import { colors, spacing, typeScale } from "../foundations.ts";
+import { block, colors, spacing, typeScale } from "../foundations.ts";
 import Base from "../layouts/Base.astro";
 ---
 
@@ -22,7 +23,7 @@ import Base from "../layouts/Base.astro";
           <div
             data-swatch={c.name}
             class="flex aspect-square flex-col justify-end p-4"
-            style={`background-color: var(--color-${c.name}); color: var(--color-${c.on});`}
+            style={block(c.name)}
           >
             <span class="font-display text-title uppercase">{c.name}</span>
             <span class="text-caption">{c.value} · {c.source}</span>
@@ -116,6 +117,26 @@ import Base from "../layouts/Base.astro";
           { label: "Pricing", href: "/pricing" },
           { label: "GitHub", href: "https://github.com/aisflat439/outcomebasedagents" },
         ]}
+      />
+    </div>
+  </Section>
+
+  <Section title="Hero" issue={42}>
+    <Label>color="tangerine" (default)</Label>
+    <Hero
+      level="h2"
+      headline="Searching for the perfect outcome"
+      line="Write the prediction before the work. Then run the experiment."
+      cta={{ label: "Make a prediction", href: "/kitchen-sink" }}
+    />
+    <div class="mt-10">
+      <Label>color="cobalt"</Label>
+      <Hero
+        level="h2"
+        color="cobalt"
+        headline="Done is a state"
+        line="The agent keeps checking long after the merge."
+        cta={{ label: "How it works", href: "/kitchen-sink" }}
       />
     </div>
   </Section>
