@@ -37,7 +37,7 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...new ARecord2 in .pnpm...",
-        "new MarketingStack (/Users/devinfitzsimons/Backup/outcomebasedagents/infra/lib/marketing-stack.ts:51:5)",
+        "new MarketingStack (/Users/devinfitzsimons/Backup/outcomebasedagents/infra/lib/marketing-stack.ts:61:5)",
         "<anonymous> (/Users/devinfitzsimons/Backup/outcomebasedagents/infra/bin/app.ts:6:1)",
         "...node internals..."
       ]
@@ -51,7 +51,7 @@
     {
       "type": "aws:cdk:creationStack",
       "data": [
-        "new MarketingStack (/Users/devinfitzsimons/Backup/outcomebasedagents/infra/lib/marketing-stack.ts:54:5)",
+        "new MarketingStack (/Users/devinfitzsimons/Backup/outcomebasedagents/infra/lib/marketing-stack.ts:64:5)",
         "<anonymous> (/Users/devinfitzsimons/Backup/outcomebasedagents/infra/bin/app.ts:6:1)",
         "...node internals..."
       ]
@@ -92,7 +92,7 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...new Bucket2 in .pnpm...",
-        "new MarketingStack (/Users/devinfitzsimons/Backup/outcomebasedagents/infra/lib/marketing-stack.ts:19:20)",
+        "new MarketingStack (/Users/devinfitzsimons/Backup/outcomebasedagents/infra/lib/marketing-stack.ts:23:20)",
         "<anonymous> (/Users/devinfitzsimons/Backup/outcomebasedagents/infra/bin/app.ts:6:1)",
         "...node internals..."
       ]
@@ -139,7 +139,7 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...new Certificate2 in .pnpm...",
-        "new MarketingStack (/Users/devinfitzsimons/Backup/outcomebasedagents/infra/lib/marketing-stack.ts:28:25)",
+        "new MarketingStack (/Users/devinfitzsimons/Backup/outcomebasedagents/infra/lib/marketing-stack.ts:32:25)",
         "<anonymous> (/Users/devinfitzsimons/Backup/outcomebasedagents/infra/bin/app.ts:6:1)",
         "...node internals..."
       ]
@@ -154,7 +154,7 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...new Distribution2 in .pnpm...",
-        "new MarketingStack (/Users/devinfitzsimons/Backup/outcomebasedagents/infra/lib/marketing-stack.ts:33:26)",
+        "new MarketingStack (/Users/devinfitzsimons/Backup/outcomebasedagents/infra/lib/marketing-stack.ts:37:26)",
         "<anonymous> (/Users/devinfitzsimons/Backup/outcomebasedagents/infra/bin/app.ts:6:1)",
         "...node internals..."
       ]
@@ -169,7 +169,7 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...new BucketDeployment2 in .pnpm...",
-        "new MarketingStack (/Users/devinfitzsimons/Backup/outcomebasedagents/infra/lib/marketing-stack.ts:43:5)",
+        "new MarketingStack (/Users/devinfitzsimons/Backup/outcomebasedagents/infra/lib/marketing-stack.ts:53:5)",
         "<anonymous> (/Users/devinfitzsimons/Backup/outcomebasedagents/infra/bin/app.ts:6:1)"
       ]
     }
@@ -183,7 +183,7 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...new ARecord2 in .pnpm...",
-        "new MarketingStack (/Users/devinfitzsimons/Backup/outcomebasedagents/infra/lib/marketing-stack.ts:51:5)",
+        "new MarketingStack (/Users/devinfitzsimons/Backup/outcomebasedagents/infra/lib/marketing-stack.ts:61:5)",
         "<anonymous> (/Users/devinfitzsimons/Backup/outcomebasedagents/infra/bin/app.ts:6:1)",
         "...node internals..."
       ]
@@ -198,7 +198,7 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...new AaaaRecord2 in .pnpm...",
-        "new MarketingStack (/Users/devinfitzsimons/Backup/outcomebasedagents/infra/lib/marketing-stack.ts:52:5)",
+        "new MarketingStack (/Users/devinfitzsimons/Backup/outcomebasedagents/infra/lib/marketing-stack.ts:62:5)",
         "<anonymous> (/Users/devinfitzsimons/Backup/outcomebasedagents/infra/bin/app.ts:6:1)",
         "...node internals..."
       ]
@@ -226,7 +226,7 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...new Bucket2 in .pnpm...",
-        "new MarketingStack (/Users/devinfitzsimons/Backup/outcomebasedagents/infra/lib/marketing-stack.ts:19:20)",
+        "new MarketingStack (/Users/devinfitzsimons/Backup/outcomebasedagents/infra/lib/marketing-stack.ts:23:20)",
         "<anonymous> (/Users/devinfitzsimons/Backup/outcomebasedagents/infra/bin/app.ts:6:1)"
       ]
     },
@@ -259,7 +259,7 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...new BucketDeployment2 in .pnpm...",
-        "new MarketingStack (/Users/devinfitzsimons/Backup/outcomebasedagents/infra/lib/marketing-stack.ts:43:5)",
+        "new MarketingStack (/Users/devinfitzsimons/Backup/outcomebasedagents/infra/lib/marketing-stack.ts:53:5)",
         "<anonymous> (/Users/devinfitzsimons/Backup/outcomebasedagents/infra/bin/app.ts:6:1)",
         "...node internals..."
       ]
@@ -274,7 +274,7 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...new BucketDeployment2 in .pnpm...",
-        "new MarketingStack (/Users/devinfitzsimons/Backup/outcomebasedagents/infra/lib/marketing-stack.ts:43:5)",
+        "new MarketingStack (/Users/devinfitzsimons/Backup/outcomebasedagents/infra/lib/marketing-stack.ts:53:5)",
         "<anonymous> (/Users/devinfitzsimons/Backup/outcomebasedagents/infra/bin/app.ts:6:1)",
         "...node internals..."
       ]
@@ -302,7 +302,7 @@
       "type": "aws:cdk:creationStack",
       "data": [
         "...new Distribution2 in .pnpm...",
-        "new MarketingStack (/Users/devinfitzsimons/Backup/outcomebasedagents/infra/lib/marketing-stack.ts:33:26)",
+        "new MarketingStack (/Users/devinfitzsimons/Backup/outcomebasedagents/infra/lib/marketing-stack.ts:37:26)",
         "<anonymous> (/Users/devinfitzsimons/Backup/outcomebasedagents/infra/bin/app.ts:6:1)",
         "...node internals..."
       ]
