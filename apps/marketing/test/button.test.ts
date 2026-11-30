@@ -40,6 +40,23 @@ describe("Button", () => {
     expect(await render({ variant: "secondary" })).toContain('data-variant="secondary"');
   });
 
+  it("uses a thin rule, not a heavy border", async () => {
+    const html = await render();
+    expect(html).toMatch(/\bborder-2\b/);
+    expect(html).not.toMatch(/\bborder-4\b/);
+  });
+
+  it("shows a red offset block on hover, like a misregistered print, with no highlight", async () => {
+    const html = await render();
+    expect(html).toMatch(/hover:shadow-\[[^\]]*var\(--color-red\)\]/);
+    expect(html).not.toMatch(/hover:bg-/);
+  });
+
+  it("uses an ink offset block on dark backgrounds", async () => {
+    const html = await render({ tone: "paper" });
+    expect(html).toMatch(/hover:shadow-\[[^\]]*var\(--color-ink\)\]/);
+  });
+
   it("is shown on the kitchen sink", async () => {
     const html = await container.renderToString(KitchenSink);
     expect(html).toContain('data-kitchen-sink-section="Button"');
