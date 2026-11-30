@@ -19,6 +19,7 @@ import SectionHeading from "../components/SectionHeading.astro";
 import StatusStamp from "../components/StatusStamp.astro";
 import Steps from "../components/Steps.astro";
 import WaitlistForm from "../components/WaitlistForm.astro";
+import WorksWith from "../components/WorksWith.astro";
 import TextBlock from "../components/TextBlock.astro";
 import Link from "../components/Link.astro";
 import { block, colors, fonts, spacing, typeScale } from "../foundations.ts";
@@ -361,6 +362,21 @@ import Base from "../layouts/Base.astro";
   <Section title="Waitlist form" issue={112}>
     <Label>After Business Reply Mail. Demo only: nothing is sent yet. Try an empty, a bad, then a good email.</Label>
     <WaitlistForm />
+  </Section>
+
+  <Section title="Works with" issue={113}>
+    <Label>After the billing on Guess Who's Coming to Dinner</Label>
+    <div class="py-10">
+      <WorksWith
+        items={[
+          { name: "GitHub", href: "https://github.com" },
+          { name: "Linear" },
+          { name: "Amplitude" },
+          { name: "Search Console" },
+          { name: "Slack" },
+        ]}
+      />
+    </div>
   </Section>
 
   <Section title="FAQ" issue={52}>
