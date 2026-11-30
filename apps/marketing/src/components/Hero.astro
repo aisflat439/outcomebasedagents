@@ -1,0 +1,39 @@
+---
+import { block, colors, type ColorName } from "../foundations.ts";
+import Button from "./Button.astro";
+
+interface Props {
+  headline: string;
+  line: string;
+  cta?: { label: string; href: string };
+  color?: ColorName;
+  level?: "h1" | "h2";
+}
+
+const { headline, line, cta, color = "tangerine", level = "h1" } = Astro.props;
+const Heading = level;
+const tone = colors.find((c) => c.name === color)!.on;
+const sun = color === "sun" ? "tangerine" : "sun";
+---
+
+<section class="relative overflow-hidden px-gutter py-section" style={block(color)}>
+  <div
+    aria-hidden="true"
+    class="absolute -right-[12vw] -top-[12vw] aspect-square w-[55vw] max-w-[44rem] rounded-full"
+    style={`background-color: var(--color-${sun});`}
+  >
+  </div>
+  <div class="relative max-w-5xl">
+    <Heading class="font-display text-poster uppercase">{headline}</Heading>
+    <p class="mt-8 max-w-xl text-title leading-snug">{line}</p>
+    {
+      cta && (
+        <div class="mt-10">
+          <Button href={cta.href} tone={tone}>
+            {cta.label}
+          </Button>
+        </div>
+      )
+    }
+  </div>
+</section>

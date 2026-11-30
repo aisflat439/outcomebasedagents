@@ -9,6 +9,13 @@ export const colors = [
   { name: "red", value: "#d52b1e", source: "Saul Bass", on: "paper" },
 ] as const;
 
+export type ColorName = (typeof colors)[number]["name"];
+
+export function block(name: ColorName): string {
+  const color = colors.find((c) => c.name === name)!;
+  return `background-color: var(--color-${color.name}); color: var(--color-${color.on});`;
+}
+
 export const typeScale = [
   { name: "poster", font: "display", use: "One per page. The hero." },
   { name: "headline", font: "display", use: "Section headings." },
