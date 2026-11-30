@@ -34,7 +34,6 @@ export const fonts = [
   { name: "display", family: "Anton", use: "Posters and headlines. Tall, condensed, loud." },
   { name: "serif", family: "Fraunces Variable", use: "Warm '60s serif, after The Apartment and Guess Who's Coming to Dinner." },
   { name: "body", family: "Jost Variable", use: "Paragraphs. Futura-like." },
-  { name: "mono", family: "Courier Prime", use: "Typewritten memos, telegrams, code." },
   { name: "condensed", family: "Oswald Variable", use: "Tall, thin type, after One-Eyed Jacks' column and Bullitt's billing." },
 ] as const;
 
