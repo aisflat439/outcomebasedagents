@@ -7,6 +7,7 @@ import FeatureGrid from "../components/FeatureGrid.astro";
 import Header from "../components/Header.astro";
 import Hero from "../components/Hero.astro";
 import PosterFrame from "../components/PosterFrame.astro";
+import Quote from "../components/Quote.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import Steps from "../components/Steps.astro";
 import TextBlock from "../components/TextBlock.astro";
@@ -239,6 +240,15 @@ import Base from "../layouts/Base.astro";
         title: "Predict first",
         items: ["Write the outcome", "Predict what you'll see", "Run the experiment", "Know if it held"],
       }}
+    />
+  </Section>
+
+  <Section title="Quote" issue={49}>
+    <Label>color="red" (default), with role</Label>
+    <Quote
+      quote="If you don't write down what you expect before an experiment, you lie to yourself."
+      name="Every scientist, eventually"
+      role="Lab notebook, page one"
     />
   </Section>
 </Base>
