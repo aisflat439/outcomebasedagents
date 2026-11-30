@@ -8,20 +8,23 @@ interface Props {
 const { links } = Astro.props;
 ---
 
-<footer class="bg-ink px-gutter pt-section pb-10 text-paper">
-  <p class="font-display text-poster uppercase">Outcome Based Agents</p>
-  <div class="mt-12 flex flex-wrap items-end justify-between gap-8 border-t-4 border-paper pt-6">
-    <ul class="flex flex-wrap gap-x-8 gap-y-2">
-      {
-        links.map((link) => (
-          <li>
-            <Link href={link.href} tone="paper">
-              {link.label}
-            </Link>
-          </li>
-        ))
-      }
-    </ul>
+<footer class="border-t border-ink bg-paper px-gutter pt-12 pb-6 text-center text-ink">
+  <p class="font-serif text-body italic">a prediction-first production</p>
+  <p class="mt-1 font-display text-[clamp(2.5rem,6vw,4rem)] uppercase leading-none">Outcome Based Agents</p>
+  <p data-credits class="mx-auto mt-4 max-w-3xl font-display text-[1.125rem] uppercase leading-snug tracking-wide">
+    Written by humans · Directed by predictions · Checked by experiments
+  </p>
+  <ul class="mt-6 inline-flex flex-wrap justify-center divide-x divide-ink">
+    {
+      links.map((link) => (
+        <li class="px-4">
+          <Link href={link.href}>{link.label}</Link>
+        </li>
+      ))
+    }
+  </ul>
+  <div class="mt-12 flex flex-wrap items-end justify-between gap-4 border-t border-ink pt-3 text-left">
     <p class="text-caption uppercase tracking-[0.2em]">Open source under the MIT License</p>
+    <p data-printer class="text-[0.625rem] uppercase tracking-[0.15em]">OBA 26/001 · Litho in U.S.A.</p>
   </div>
 </footer>
