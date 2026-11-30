@@ -1,5 +1,7 @@
 ---
+import Label from "../components/kitchen-sink/Label.astro";
 import Section from "../components/kitchen-sink/Section.astro";
+import Link from "../components/Link.astro";
 import { colors, spacing, typeScale } from "../foundations.ts";
 import Base from "../layouts/Base.astro";
 ---
@@ -32,9 +34,9 @@ import Base from "../layouts/Base.astro";
       {
         typeScale.map((t) => (
           <div data-type-sample={t.name}>
-            <p class="text-caption uppercase tracking-[0.2em]">
+            <Label>
               {t.name} · {t.font} · {t.use}
-            </p>
+            </Label>
             <p
               class:list={[t.font === "display" ? "font-display uppercase" : "font-body"]}
               style={`font-size: var(--text-${t.name}); line-height: var(--text-${t.name}--line-height);`}
@@ -51,13 +53,34 @@ import Base from "../layouts/Base.astro";
       {
         spacing.map((s) => (
           <div data-spacing={s.name}>
-            <p class="text-caption uppercase tracking-[0.2em]">
+            <Label>
               {s.name} · {s.use}
-            </p>
+            </Label>
             <div class="h-6 bg-tangerine" style={`width: var(--spacing-${s.name});`} />
           </div>
         ))
       }
+    </div>
+  </Section>
+
+  <Section title="Link" issue={39}>
+    <div class="grid sm:grid-cols-2">
+      <div class="bg-paper p-gutter">
+        <Label>On light · tone="ink"</Label>
+        <p>
+          We write the prediction <Link href="/kitchen-sink">before the work</Link>, then run the experiment.
+          Inspired by <Link href="https://en.wikipedia.org/wiki/The_Endless_Summer">The Endless Summer</Link>.
+        </p>
+      </div>
+      <div class="bg-cobalt p-gutter text-paper">
+        <Label>On dark · tone="paper"</Label>
+        <p>
+          We write the prediction <Link href="/kitchen-sink" tone="paper">before the work</Link>, then run the
+          experiment. Inspired by <Link href="https://en.wikipedia.org/wiki/Blue_Note_Records" tone="paper"
+            >Blue Note</Link
+          >.
+        </p>
+      </div>
     </div>
   </Section>
 </Base>
