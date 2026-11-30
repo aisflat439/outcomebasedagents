@@ -31,7 +31,7 @@ describe("foundations", () => {
   });
 
   it("defines every font in the CSS theme", () => {
-    expect(fonts.map((f) => f.name)).toEqual(["display", "serif", "body"]);
+    expect(fonts.map((f) => f.name)).toEqual(["display", "serif", "body", "mono"]);
     for (const { name, family } of fonts) {
       expect(css).toContain(`--font-${name}: "${family}"`);
     }
