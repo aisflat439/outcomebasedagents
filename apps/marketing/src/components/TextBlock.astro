@@ -1,0 +1,12 @@
+---
+interface Props {
+  lead?: string;
+}
+
+const { lead } = Astro.props;
+---
+
+<div class="max-w-[65ch] [&>p+p]:mt-5">
+  {lead && <p data-lead class="mb-6 text-title leading-snug">{lead}</p>}
+  <slot />
+</div>
