@@ -1,0 +1,21 @@
+---
+interface Props {
+  steps: { title: string; body: string }[];
+}
+
+const { steps } = Astro.props;
+---
+
+<ol class="grid gap-x-10 gap-y-12 md:grid-flow-col md:auto-cols-fr">
+  {
+    steps.map((step, i) => (
+      <li class="border-t-8 border-current pt-4">
+        <span data-step-number aria-hidden="true" class="block font-display text-poster leading-none">
+          {i + 1}
+        </span>
+        <h3 class="mt-4 font-display text-title uppercase">{step.title}</h3>
+        <p class="mt-2 max-w-[40ch]">{step.body}</p>
+      </li>
+    ))
+  }
+</ol>

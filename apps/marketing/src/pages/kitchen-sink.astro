@@ -7,6 +7,7 @@ import Header from "../components/Header.astro";
 import Hero from "../components/Hero.astro";
 import PosterFrame from "../components/PosterFrame.astro";
 import SectionHeading from "../components/SectionHeading.astro";
+import Steps from "../components/Steps.astro";
 import TextBlock from "../components/TextBlock.astro";
 import Link from "../components/Link.astro";
 import { block, colors, spacing, typeScale } from "../foundations.ts";
@@ -214,5 +215,18 @@ import Base from "../layouts/Base.astro";
         { title: "If it succeeds", body: "Move on to what comes next." },
       ]}
     />
+  </Section>
+
+  <Section title="Steps" issue={47}>
+    <div class="bg-sun p-gutter text-ink">
+      <Label>On sun</Label>
+      <Steps
+        steps={[
+          { title: "Predict", body: "Write down what you expect to observe, before you build anything." },
+          { title: "Experiment", body: "Run the smallest check that could prove you wrong." },
+          { title: "Result", body: "It held, so move on. Or it didn't, so question the choice." },
+        ]}
+      />
+    </div>
   </Section>
 </Base>
