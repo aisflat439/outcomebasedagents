@@ -2,6 +2,8 @@
 
 We build like scientists: every change starts as a prediction, and we run an experiment to see if it held.
 
+What we're building, and why: [docs/why.md](docs/why.md).
+
 ## How we work
 
 1. Work starts from a GitHub issue. No issue, no work.
