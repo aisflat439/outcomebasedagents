@@ -245,6 +245,28 @@
     "aws:asset:property": "Code"
    }
   },
+  "Certificate4E7ABB08": {
+   "Type": "AWS::CertificateManager::Certificate",
+   "Properties": {
+    "DomainName": "outcomebasedagents.com",
+    "DomainValidationOptions": [
+     {
+      "DomainName": "outcomebasedagents.com",
+      "HostedZoneId": "Z0692798ZTLQQ32M8VVH"
+     }
+    ],
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "Marketing/Certificate"
+     }
+    ],
+    "ValidationMethod": "DNS"
+   },
+   "Metadata": {
+    "aws:cdk:path": "Marketing/Certificate/Resource"
+   }
+  },
   "CdnOrigin1S3OriginAccessControl6AC0AEFC": {
    "Type": "AWS::CloudFront::OriginAccessControl",
    "Properties": {
@@ -263,6 +285,9 @@
    "Type": "AWS::CloudFront::Distribution",
    "Properties": {
     "DistributionConfig": {
+     "Aliases": [
+      "outcomebasedagents.com"
+     ],
      "DefaultCacheBehavior": {
       "CachePolicyId": "658327ea-f89d-4fab-a63d-7e88639e58f6",
       "Compress": true,
@@ -292,7 +317,14 @@
         "OriginAccessIdentity": ""
        }
       }
-     ]
+     ],
+     "ViewerCertificate": {
+      "AcmCertificateArn": {
+       "Ref": "Certificate4E7ABB08"
+      },
+      "MinimumProtocolVersion": "TLSv1.2_2021",
+      "SslSupportMethod": "sni-only"
+     }
     }
    },
    "Metadata": {
@@ -523,32 +555,85 @@
     "aws:asset:property": "Code"
    }
   },
+  "AliasAEAD92310": {
+   "Type": "AWS::Route53::RecordSet",
+   "Properties": {
+    "AliasTarget": {
+     "DNSName": {
+      "Fn::GetAtt": [
+       "Cdn9963B1AD",
+       "DomainName"
+      ]
+     },
+     "HostedZoneId": {
+      "Fn::FindInMap": [
+       "AWSCloudFrontPartitionHostedZoneIdMap",
+       {
+        "Ref": "AWS::Partition"
+       },
+       "zoneId"
+      ]
+     }
+    },
+    "HostedZoneId": "Z0692798ZTLQQ32M8VVH",
+    "Name": "outcomebasedagents.com.",
+    "Type": "A"
+   },
+   "Metadata": {
+    "aws:cdk:path": "Marketing/AliasA/Resource"
+   }
+  },
+  "AliasAAAA067338AF": {
+   "Type": "AWS::Route53::RecordSet",
+   "Properties": {
+    "AliasTarget": {
+     "DNSName": {
+      "Fn::GetAtt": [
+       "Cdn9963B1AD",
+       "DomainName"
+      ]
+     },
+     "HostedZoneId": {
+      "Fn::FindInMap": [
+       "AWSCloudFrontPartitionHostedZoneIdMap",
+       {
+        "Ref": "AWS::Partition"
+       },
+       "zoneId"
+      ]
+     }
+    },
+    "HostedZoneId": "Z0692798ZTLQQ32M8VVH",
+    "Name": "outcomebasedagents.com.",
+    "Type": "AAAA"
+   },
+   "Metadata": {
+    "aws:cdk:path": "Marketing/AliasAAAA/Resource"
+   }
+  },
   "CDKMetadata": {
    "Type": "AWS::CDK::Metadata",
    "Properties": {
-    "Analytics": "v2:deflate64:H4sIAAAAAAAA/5WQQWvDMAyFf0tzdr2RMDZ2S1N2GrQ0sMsYwXGUoNaxiyU3KyH/fSQpbXfYYSc9P0nPH4pl/PwiHxeqo6WuDkuDpexzVvogVEdFT4nsV0EfgEVW21l99lGL32ij1+h+bZynRE4tkvNoGtitwQDDptyDZoqGLzG3ts6gPt9S5/c/sueFnBVDC/Y+eqUIBqGNC1XtnWXZr5HYYxkYnRV5svHYoE21BqLMWfbOjCB/2PfLg6Ck6Cs4Gncef72wrK+GUETAJNOxDMKotqyU7LPavqsz+A/wNDGgbQyws2/B6onqKrL6ag4CVSv7nTMw2lO93W1WwyCyQOzaHZALXs+TV/2rtfXuhBX48UBiIsxZNWibC2dhRsZCdaQNyrSjzOCEPV0n8DHwIKyrQO7p4RTHMk7k02JPiEsfLGMLcjfXH7cOjMtYAgAA"
+    "Analytics": "v2:deflate64:H4sIAAAAAAAA/5VQTW/bMAz9Lc1Z0QYbRYfdXAc9tWgRA70MQ6DItMFElgKRahoI+u+DrMHJDjv0xMeP98jHSlYPP+T3O3Wmte6Pa4N7GTtW+ijUmXaRahkfgz4Ci3awBf2Kqwk/0a5+rm5peZ5qObdIltEmsNuAAYbX/QE00yr9FqX15gzqy1W15F/QLoSOFcME9lb6UREkocEzDqhzX1k1gpexvdby5ps0CW1c6AfvLMu4QWKP+8DorOjqV48j2kZrIGqdZe9Mpv+nfEtOgupd7OFk3CVf+ff2zVIQigiYZJNDEkZN+17J2A72WV3Av4On+Qa0owF29ilYPV+1gHZYikmgmmTcOjPbm+P1zwUl4V1guK9lbLagne/n0Rl1wKJRSpUsJdEGYjdtgVzwumgu+J/Wm3cf2IPPrxezl47ViHYUC6FY25lsa6fOpA3K5kytwdlpFn9Rp1Pm5N8GPgVOwroe5IG+fVSVrGp5f3cgxLUPlnECuS3xD1cZ6zDGAgAA"
    },
    "Metadata": {
     "aws:cdk:path": "Marketing/CDKMetadata/Default"
    }
   }
  },
+ "Mappings": {
+  "AWSCloudFrontPartitionHostedZoneIdMap": {
+   "aws": {
+    "zoneId": "Z2FDTNDATAQYW2"
+   },
+   "aws-cn": {
+    "zoneId": "Z3RFFRIM2A3IF5"
+   }
+  }
+ },
  "Outputs": {
   "Url": {
-   "Value": {
-    "Fn::Join": [
-     "",
-     [
-      "https://",
-      {
-       "Fn::GetAtt": [
-        "Cdn9963B1AD",
-        "DomainName"
-       ]
-      }
-     ]
-    ]
-   }
+   "Value": "https://outcomebasedagents.com"
   }
  },
  "Parameters": {
