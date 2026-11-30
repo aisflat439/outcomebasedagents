@@ -1,0 +1,61 @@
+---
+import { block } from "../foundations.ts";
+
+interface Props {
+  issue: string;
+  outcome: string;
+  prediction: string;
+  experiment: string;
+  when: string;
+  ifFails: string;
+  ifSucceeds: string;
+}
+
+const { issue, outcome, prediction, experiment, when, ifFails, ifSucceeds } = Astro.props;
+
+const cast = [
+  ["Outcome", outcome],
+  ["Prediction", prediction],
+  ["Experiment", experiment],
+  ["When", when],
+  ["If it fails", ifFails],
+  ["If it succeeds", ifSucceeds],
+];
+
+const bar = "absolute bg-ink";
+---
+
+<div class="max-w-4xl">
+  <div class="relative overflow-hidden px-gutter pt-5 pb-10" style={block("sun")}>
+    <p class="text-right text-caption font-semibold">Last sprint's prediction… This sprint's result.</p>
+    <div data-figure class="relative mx-auto my-16 h-[10em] sm:my-24 w-[22em] -rotate-[8deg] text-[clamp(0.6rem,2vw,1.1rem)]">
+      <span aria-hidden="true" class={`${bar} left-[18.2em] top-[2.5em] size-[2.5em] rounded-full`}></span>
+      <span aria-hidden="true" class={`${bar} left-[16.9em] top-[4.1em] h-[0.75em] w-[4em] origin-left -rotate-[62deg]`}></span>
+      <span aria-hidden="true" class={`${bar} left-[16.9em] top-[6.5em] h-[0.75em] w-[4.2em] origin-left rotate-[32deg]`}></span>
+      <span aria-hidden="true" class={`${bar} left-[0.6em] top-[3.4em] h-[0.95em] w-[6.2em] origin-right rotate-[14deg]`}></span>
+      <span aria-hidden="true" class={`${bar} left-[1em] top-[7em] h-[0.95em] w-[6.2em] origin-right -rotate-[14deg]`}></span>
+      <p data-kicker class="absolute left-[7em] top-[2.6em] font-serif text-[0.7em] font-bold italic uppercase">Issue {issue}'s</p>
+      <h3 class="absolute left-[6.6em] top-[4em] text-sun">
+        <span class="block w-[10.6em] bg-ink px-[0.35em] py-[0.2em] font-serif text-[1em] font-bold italic uppercase leading-none">
+          Anatomy
+        </span>
+        <span class="ml-[0.8em] mt-[0.25em] block w-[9.8em] bg-ink px-[0.35em] py-[0.25em] font-serif text-[1em] font-bold italic uppercase leading-none">
+          of an outcome
+        </span>
+      </h3>
+    </div>
+  </div>
+  <div data-cast class="ml-6 mt-4 px-gutter py-8 sm:ml-16" style={block("tangerine")}>
+    <dl class="space-y-4">
+      {
+        cast.map(([label, value]) => (
+          <div class="grid gap-1 sm:grid-cols-[13rem_1fr] sm:gap-6">
+            <dt class="font-display text-[1.75rem] uppercase leading-none">{label}</dt>
+            <dd class="self-center text-[1.0625rem] leading-snug">{value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+    <p class="mt-8 text-right font-serif text-body">and the outcomes agent as the judge</p>
+  </div>
+</div>
