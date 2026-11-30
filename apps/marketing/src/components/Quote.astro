@@ -1,32 +1,25 @@
 ---
-import { block, type ColorName } from "../foundations.ts";
+import type { ColorName } from "../foundations.ts";
 
 interface Props {
-  quote: string;
-  name: string;
-  role?: string;
+  quotes: { quote: string; source: string }[];
   color?: ColorName;
 }
 
-const { quote, name, role, color = "red" } = Astro.props;
+const { quotes, color = "red" } = Astro.props;
 ---
 
-<figure class="relative overflow-hidden px-gutter py-section" style={block(color)}>
-  <span aria-hidden="true" class="absolute -top-[0.15em] left-gutter font-display text-[clamp(10rem,30vw,22rem)] leading-none opacity-30">
-    “
-  </span>
-  <blockquote class="relative max-w-4xl">
-    <p class="font-display text-headline uppercase">{quote}</p>
-  </blockquote>
-  <figcaption class="relative mt-8 text-caption uppercase tracking-[0.2em]">
-    <span class="font-semibold">{name}</span>
-    {
-      role && (
-        <>
-          <span aria-hidden="true"> · </span>
-          <span data-role>{role}</span>
-        </>
-      )
-    }
-  </figcaption>
-</figure>
+<div data-press-box class="mx-auto max-w-3xl border-2 border-ink bg-paper px-gutter py-6">
+  {
+    quotes.map((q) => (
+      <figure class="py-2">
+        <blockquote>
+          <p class="text-center font-display text-[clamp(1.5rem,3.2vw,2.25rem)] uppercase leading-[1.05]" style={`color: var(--color-${color});`}>
+            “{q.quote}”
+          </p>
+        </blockquote>
+        <figcaption class="mt-1 text-right font-body text-caption font-bold text-ink">{q.source}</figcaption>
+      </figure>
+    ))
+  }
+</div>

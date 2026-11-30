@@ -273,11 +273,13 @@ import Base from "../layouts/Base.astro";
   </Section>
 
   <Section title="Quote" issue={49}>
-    <Label>color="red" (default), with role</Label>
+    <Label>Three quotes, color="red" (default). The credits are a joke on purpose.</Label>
     <Quote
-      quote="If you don't write down what you expect before an experiment, you lie to yourself."
-      name="Every scientist, eventually"
-      role="Lab notebook, page one"
+      quotes={[
+        { quote: "Finally knows if it worked.", source: "The on-call engineer" },
+        { quote: "Wrote it down before. Not after.", source: "A reformed optimist" },
+        { quote: "Breathtaking! Sweeping and measurable.", source: "Your future self" },
+      ]}
     />
   </Section>
 

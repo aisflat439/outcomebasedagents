@@ -1,7 +1,6 @@
 import { experimental_AstroContainer as AstroContainer } from "astro/container";
 import { beforeAll, describe, expect, it } from "vitest";
 import Quote from "../src/components/Quote.astro";
-import { block } from "../src/foundations.ts";
 import KitchenSink from "../src/pages/kitchen-sink.astro";
 
 let container: AstroContainer;
@@ -10,36 +9,43 @@ beforeAll(async () => {
   container = await AstroContainer.create();
 });
 
-const props = { quote: "If you don't write it down first, you lie to yourself.", name: "A scientist" };
+const quotes = [
+  { quote: "Finally knows if it worked.", source: "The on-call engineer" },
+  { quote: "Breathtaking! Sweeping and measurable.", source: "Your future self" },
+];
 
-describe("Quote", () => {
-  it("renders the quote inside a blockquote", async () => {
-    const html = await container.renderToString(Quote, { props });
-    expect(html).toMatch(/<blockquote[^>]*>[\s\S]*you lie to yourself\.[\s\S]*<\/blockquote>/);
+const render = (props: Record<string, unknown> = {}) => container.renderToString(Quote, { props: { quotes, ...props } });
+
+describe("Quote, after The Endless Summer's press quotes", () => {
+  it("renders one figure per quote", async () => {
+    const html = await render();
+    expect(html.match(/<figure/g)).toHaveLength(2);
   });
 
-  it("credits the source in a figcaption", async () => {
-    const html = await container.renderToString(Quote, { props });
-    expect(html).toMatch(/<figcaption[^>]*>[\s\S]*A scientist[\s\S]*<\/figcaption>/);
+  it("puts each quote in a blockquote and its source in a figcaption", async () => {
+    const html = await render();
+    expect(html).toMatch(/<blockquote[^>]*>[\s\S]*Finally knows if it worked\.[\s\S]*<\/blockquote>/);
+    expect(html).toMatch(/<figcaption[^>]*>\s*Your future self\s*<\/figcaption>/);
   });
 
-  it("includes the role when given", async () => {
-    const html = await container.renderToString(Quote, { props: { ...props, role: "Lab notebook" } });
-    expect(html).toMatch(/data-role[^>]*>\s*Lab notebook\s*</);
+  it("sets sources small and right-aligned", async () => {
+    const html = await render();
+    expect(html).toMatch(/<figcaption[^>]*class="[^"]*\btext-right\b/);
   });
 
-  it("leaves the role out when not given", async () => {
-    const html = await container.renderToString(Quote, { props });
-    expect(html).not.toContain("data-role");
+  it("sits in a thin ruled box", async () => {
+    const html = await render();
+    expect(html).toMatch(/data-press-box[^>]*class="[^"]*\bborder-2\b/);
+    expect(html).not.toMatch(/border-[48]\b/);
   });
 
-  it("defaults to red and accepts another color", async () => {
-    expect(await container.renderToString(Quote, { props })).toContain(block("red"));
-    expect(await container.renderToString(Quote, { props: { ...props, color: "tiffany" } })).toContain(block("tiffany"));
+  it("sets quotes in red by default and accepts another color", async () => {
+    expect(await render()).toContain("color: var(--color-red)");
+    expect(await render({ color: "magenta" })).toContain("color: var(--color-magenta)");
   });
 
   it("is shown on the kitchen sink", async () => {
-    const html = await container.renderToString(KitchenSink);
-    expect(html).toContain('data-kitchen-sink-section="Quote"');
+    const page = await container.renderToString(KitchenSink);
+    expect(page).toContain('data-kitchen-sink-section="Quote"');
   });
 });
