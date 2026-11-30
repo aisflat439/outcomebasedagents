@@ -2,6 +2,7 @@
 import Label from "../components/kitchen-sink/Label.astro";
 import Section from "../components/kitchen-sink/Section.astro";
 import Button from "../components/Button.astro";
+import FeatureGrid from "../components/FeatureGrid.astro";
 import Header from "../components/Header.astro";
 import Hero from "../components/Hero.astro";
 import PosterFrame from "../components/PosterFrame.astro";
@@ -199,5 +200,19 @@ import Base from "../layouts/Base.astro";
         />
       </div>
     </div>
+  </Section>
+
+  <Section title="Feature grid" issue={46}>
+    <Label>Colors cycle through the brights. Narrow the window to see it stack.</Label>
+    <FeatureGrid
+      items={[
+        { title: "Outcome", body: "What we want to be true." },
+        { title: "Prediction", body: "What we expect to observe if it works." },
+        { title: "Experiment", body: "How we check, as small as the change." },
+        { title: "When", body: "When we run the check. Usually right now." },
+        { title: "If it fails", body: "Stop, tell a human, question the choice." },
+        { title: "If it succeeds", body: "Move on to what comes next." },
+      ]}
+    />
   </Section>
 </Base>
