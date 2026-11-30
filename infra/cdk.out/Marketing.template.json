@@ -267,6 +267,21 @@
     "aws:cdk:path": "Marketing/Certificate/Resource"
    }
   },
+  "DirectoryIndex7A36C02C": {
+   "Type": "AWS::CloudFront::Function",
+   "Properties": {
+    "AutoPublish": true,
+    "FunctionCode": "function handler(event) {\n  var request = event.request;\n  var uri = request.uri;\n\n  if (uri.length > 1 && uri.endsWith(\"/\")) {\n    request.uri = uri + \"index.html\";\n  } else if (uri !== \"/\" && !uri.split(\"/\").pop().includes(\".\")) {\n    request.uri = uri + \"/index.html\";\n  }\n\n  return request;\n}\n",
+    "FunctionConfig": {
+     "Comment": "us-east-1MarketingDirectoryIndex3CBA52C1",
+     "Runtime": "cloudfront-js-2.0"
+    },
+    "Name": "us-east-1MarketingDirectoryIndex3CBA52C1"
+   },
+   "Metadata": {
+    "aws:cdk:path": "Marketing/DirectoryIndex/Resource"
+   }
+  },
   "CdnOrigin1S3OriginAccessControl6AC0AEFC": {
    "Type": "AWS::CloudFront::OriginAccessControl",
    "Properties": {
@@ -305,6 +320,17 @@
      "DefaultCacheBehavior": {
       "CachePolicyId": "658327ea-f89d-4fab-a63d-7e88639e58f6",
       "Compress": true,
+      "FunctionAssociations": [
+       {
+        "EventType": "viewer-request",
+        "FunctionARN": {
+         "Fn::GetAtt": [
+          "DirectoryIndex7A36C02C",
+          "FunctionARN"
+         ]
+        }
+       }
+      ],
       "TargetOriginId": "MarketingCdnOrigin1AF082459",
       "ViewerProtocolPolicy": "redirect-to-https"
      },
@@ -628,7 +654,7 @@
   "CDKMetadata": {
    "Type": "AWS::CDK::Metadata",
    "Properties": {
-    "Analytics": "v2:deflate64:H4sIAAAAAAAA/5VQTW/bMAz9Lc1Z0QYbRYfdXAc9tWgRA70MQ6DItMFElgKRahoI+u+DrMHJDjv0xMeP98jHSlYPP+T3O3Wmte6Pa4N7GTtW+ijUmXaRahkfgz4Ci3awBf2Kqwk/0a5+rm5peZ5qObdIltEmsNuAAYbX/QE00yr9FqX15gzqy1W15F/QLoSOFcME9lb6UREkocEzDqhzX1k1gpexvdby5ps0CW1c6AfvLMu4QWKP+8DorOjqV48j2kZrIGqdZe9Mpv+nfEtOgupd7OFk3CVf+ff2zVIQigiYZJNDEkZN+17J2A72WV3Av4On+Qa0owF29ilYPV+1gHZYikmgmmTcOjPbm+P1zwUl4V1guK9lbLagne/n0Rl1wKJRSpUsJdEGYjdtgVzwumgu+J/Wm3cf2IPPrxezl47ViHYUC6FY25lsa6fOpA3K5kytwdlpFn9Rp1Pm5N8GPgVOwroe5IG+fVSVrGp5f3cgxLUPlnECuS3xD1cZ6zDGAgAA"
+    "Analytics": "v2:deflate64:H4sIAAAAAAAA/5VRwWobMRD9lvgsq2WXkNDbZk1PDQle6CUEI2vHy9hayWhGcY3QvwdJxXahPfQ0b2beeztP28jm4VF+vVMnWurxsDS4lXFgpQ9CnWgTqZXxKegDsOh3tqK3uJjxF9rFt8WtLPOplWVFslK7wG4FBhhetnvQTIv0Lurq1RnU56tr7f/DuwoGVgwz2FvrJ0WQhAbPuEOd98qqCbyM/XWWv3zTJqGNC+POO8syfg9WMzqbSRe8QmKP21CaoX3xOKHttAai3ln2zmT6P8a34iSo3cQRjsad8+m/A60uA6GIgEl2uSRh1LwdlYz9zv5QZ/A/wVO5Ae1kgN31xL/dnQSqWca1MyVzqdfHrygJ7wLDfStjtwbt/FioBQ3AolNK1S4l0QdiN6+BXPC6el7wH6tX7z5wBJ//hyhZBlYT2klcBDXaxuRYG3UibVB2J+oNlqTZ/Fkdj1mT3zbwMXAS1o0g9/Tlo2lk08r7uz0hLn2wjDPIda2fh85JftsCAAA="
    },
    "Metadata": {
     "aws:cdk:path": "Marketing/CDKMetadata/Default"
