@@ -5,6 +5,7 @@ import Button from "../components/Button.astro";
 import Header from "../components/Header.astro";
 import Hero from "../components/Hero.astro";
 import SectionHeading from "../components/SectionHeading.astro";
+import TextBlock from "../components/TextBlock.astro";
 import Link from "../components/Link.astro";
 import { block, colors, spacing, typeScale } from "../foundations.ts";
 import Base from "../layouts/Base.astro";
@@ -153,5 +154,20 @@ import Base from "../layouts/Base.astro";
         <SectionHeading title="Pricing" level="h3" align="center" />
       </div>
     </div>
+  </Section>
+
+  <Section title="Text block" issue={44}>
+    <Label>With lead</Label>
+    <TextBlock lead="Most checks happen after the work. We move the most important one to before it.">
+      <p>
+        A CI run tells you the code does what the code says. It doesn't tell you whether the change did what you
+        wanted. So before anything is built, we write down the outcome, the prediction, and the experiment.
+      </p>
+      <p>
+        If you don't write down your prediction before an experiment, you lie to yourself afterward. Read more in <Link
+          href="/kitchen-sink">how we write issues</Link
+        >.
+      </p>
+    </TextBlock>
   </Section>
 </Base>
