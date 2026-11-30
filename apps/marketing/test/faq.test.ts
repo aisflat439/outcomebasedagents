@@ -34,6 +34,20 @@ describe("FAQ", () => {
     expect(html).not.toMatch(/<details[^>]*\sopen/);
   });
 
+  it("sets questions in the serif, like The Apartment", () => {
+    expect(html).toMatch(/<summary[^>]*>[\s\S]*?<span[^>]*class="[^"]*\bfont-serif\b[^"]*"[^>]*>\s*Is it open source\?/);
+  });
+
+  it("separates questions with thin rules, like Bullitt", () => {
+    expect(html).not.toMatch(/border-[tb]-8/);
+    expect(html).toMatch(/<details[^>]*class="[^"]*\bborder-t\b/);
+  });
+
+  it("turns red on hover, never a highlight block", () => {
+    expect(html).toContain("hover:text-red");
+    expect(html).not.toMatch(/hover:bg-/);
+  });
+
   it("is shown on the kitchen sink", async () => {
     const page = await container.renderToString(KitchenSink);
     expect(page).toContain('data-kitchen-sink-section="FAQ"');
