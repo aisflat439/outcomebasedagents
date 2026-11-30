@@ -36,6 +36,12 @@ describe("color meaning", () => {
     }
   });
 
+  it("doesn't use a typewriter face; no reference calls for one", () => {
+    for (const { file, source } of components) {
+      expect(source, file).not.toMatch(/\bfont-mono\b/);
+    }
+  });
+
   it("never uses a red or sun offset block for a button hover", () => {
     for (const { file, source } of components) {
       expect(source, file).not.toMatch(/shadow-\[[^\]]*var\(--color-(red|sun)\)\]/);
