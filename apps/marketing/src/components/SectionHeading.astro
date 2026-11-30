@@ -1,16 +1,39 @@
 ---
+import type { ColorName } from "../foundations.ts";
+
 interface Props {
   title: string;
+  small?: string;
   kicker?: string;
   level?: "h2" | "h3";
-  align?: "left" | "center";
+  color?: ColorName;
+  accent?: ColorName;
 }
 
-const { title, kicker, level = "h2", align = "left" } = Astro.props;
+const { title, small, kicker, level = "h2", color = "cobalt", accent = "magenta" } = Astro.props;
 const Heading = level;
 ---
 
-<div class:list={["mb-10", align === "center" && "text-center"]}>
-  {kicker && <p data-kicker class="mb-3 text-caption font-semibold uppercase tracking-[0.25em]">{kicker}</p>}
-  <Heading class="font-display text-headline uppercase">{title}</Heading>
+<div class="mb-12">
+  {kicker && <p data-kicker class="mb-4 text-caption font-semibold uppercase tracking-[0.25em]">{kicker}</p>}
+  <Heading class="inline-flex flex-col items-end">
+    {
+      small && (
+        <span
+          data-small
+          class="relative z-10 -mb-[0.04em] font-display text-[clamp(2.25rem,7vw,5.5rem)] leading-[0.8] lowercase"
+          style={`color: var(--color-${accent});`}
+        >
+          {small}
+        </span>
+      )
+    }
+    <span
+      data-title
+      class="font-display text-[clamp(5.5rem,19vw,15rem)] leading-[0.78] lowercase"
+      style={`color: var(--color-${color});`}
+    >
+      {title}
+    </span>
+  </Heading>
 </div>

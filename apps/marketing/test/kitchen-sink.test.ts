@@ -24,6 +24,15 @@ describe("kitchen sink", () => {
     expect(html).toContain('id="call-to-action-band"');
   });
 
+  it("labels sections quietly, between thin rules, so the elements stand out", () => {
+    const sections = [...html.matchAll(/<section[^>]*data-kitchen-sink-section="[^"]+"[^>]*>/g)];
+    for (const [tag] of sections) {
+      expect(tag).not.toMatch(/border-t-8/);
+    }
+    expect(html).not.toMatch(/<h2[^>]*>\s*Quote\s*<\/h2>[\s\S]{0,40}data-kitchen-sink-section/);
+    expect(html).toMatch(/data-kitchen-sink-label[^>]*>[\s\S]*Quote/);
+  });
+
   it("is hidden from search engines", () => {
     expect(html).toMatch(/<meta name="robots" content="noindex"/);
   });
