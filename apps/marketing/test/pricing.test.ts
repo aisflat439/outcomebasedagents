@@ -55,6 +55,24 @@ describe("Pricing", () => {
     expect(html.match(/Recommended/g)).toHaveLength(1);
   });
 
+  it("prints Admit One on every ticket stub", () => {
+    expect(html.match(/data-admit[^>]*>\s*Admit One\s*</g)).toHaveLength(2);
+  });
+
+  it("numbers each ticket", () => {
+    const serials = [...html.matchAll(/data-serial[^>]*>\s*([^<]+?)\s*</g)].map((m) => m[1]);
+    expect(serials).toEqual(["No. 4001", "No. 4002"]);
+  });
+
+  it("separates the stub with a dashed perforation", () => {
+    expect(html).toMatch(/data-stub[^>]*class="[^"]*\bborder-dashed\b/);
+  });
+
+  it("stamps Recommended on the featured plan, never as a highlight block", () => {
+    expect(html).toMatch(/data-stamp[^>]*class="[^"]*-rotate-/);
+    expect(html).not.toMatch(/bg-sun[^"]*"[^>]*>\s*Recommended/);
+  });
+
   it("is shown on the kitchen sink", async () => {
     const page = await container.renderToString(KitchenSink);
     expect(page).toContain('data-kitchen-sink-section="Pricing"');
