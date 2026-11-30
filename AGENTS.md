@@ -4,6 +4,8 @@ We build like scientists: every change starts as a prediction, and we run an exp
 
 What we're building, and why: [docs/why.md](docs/why.md).
 
+Building UI for the marketing site? Read [docs/design.md](docs/design.md) first.
+
 ## How we work
 
 1. Work starts from a GitHub issue. No issue, no work.
