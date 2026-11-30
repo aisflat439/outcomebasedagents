@@ -33,6 +33,18 @@ describe("PosterFrame", () => {
     await expect(container.renderToString(PosterFrame, { props: { src: "/poster.svg", alt: "" } })).rejects.toThrow(/alt/);
   });
 
+  it("uses a thin line with rounded corners, like The Endless Summer's image", async () => {
+    const html = await container.renderToString(PosterFrame, { props });
+    expect(html).toMatch(/<img[^>]*class="[^"]*\bborder-2\b/);
+    expect(html).toMatch(/<img[^>]*class="[^"]*\brounded-/);
+    expect(html).not.toMatch(/border-\[1\.25rem\]/);
+  });
+
+  it("tilts only when asked, like Charade's photo", async () => {
+    expect(await container.renderToString(PosterFrame, { props })).not.toMatch(/-rotate-/);
+    expect(await container.renderToString(PosterFrame, { props: { ...props, tilt: true } })).toMatch(/-rotate-\d/);
+  });
+
   it("is shown on the kitchen sink", async () => {
     const html = await container.renderToString(KitchenSink);
     expect(html).toContain('data-kitchen-sink-section="Poster frame"');
