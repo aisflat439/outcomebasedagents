@@ -1,0 +1,16 @@
+---
+interface Props {
+  title: string;
+  kicker?: string;
+  level?: "h2" | "h3";
+  align?: "left" | "center";
+}
+
+const { title, kicker, level = "h2", align = "left" } = Astro.props;
+const Heading = level;
+---
+
+<div class:list={["mb-10", align === "center" && "text-center"]}>
+  {kicker && <p data-kicker class="mb-3 text-caption font-semibold uppercase tracking-[0.25em]">{kicker}</p>}
+  <Heading class="font-display text-headline uppercase">{title}</Heading>
+</div>

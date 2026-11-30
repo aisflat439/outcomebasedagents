@@ -4,6 +4,7 @@ import Section from "../components/kitchen-sink/Section.astro";
 import Button from "../components/Button.astro";
 import Header from "../components/Header.astro";
 import Hero from "../components/Hero.astro";
+import SectionHeading from "../components/SectionHeading.astro";
 import Link from "../components/Link.astro";
 import { block, colors, spacing, typeScale } from "../foundations.ts";
 import Base from "../layouts/Base.astro";
@@ -138,6 +139,19 @@ import Base from "../layouts/Base.astro";
         line="The agent keeps checking long after the merge."
         cta={{ label: "How it works", href: "/kitchen-sink" }}
       />
+    </div>
+  </Section>
+
+  <Section title="Section heading" issue={43}>
+    <div class="grid gap-10 sm:grid-cols-2">
+      <div class="bg-tiffany p-gutter text-ink">
+        <Label>With kicker · left</Label>
+        <SectionHeading kicker="Chapter one" title="How it works" />
+      </div>
+      <div class="bg-red p-gutter text-paper">
+        <Label>No kicker · center · h3</Label>
+        <SectionHeading title="Pricing" level="h3" align="center" />
+      </div>
     </div>
   </Section>
 </Base>
