@@ -7,9 +7,13 @@ interface Props {
 }
 
 const { title, issue } = Astro.props;
+const id = title
+  .toLowerCase()
+  .replace(/[^a-z0-9]+/g, "-")
+  .replace(/^-|-$/g, "");
 ---
 
-<section class="border-t-8 border-ink px-gutter py-16" data-kitchen-sink-section={title}>
+<section id={id} class="border-t-8 border-ink px-gutter py-16" data-kitchen-sink-section={title}>
   <SectionHeading kicker={`#${issue}`} title={title} />
   <slot />
 </section>
