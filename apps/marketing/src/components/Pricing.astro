@@ -1,6 +1,7 @@
 ---
 import { block, toneOf, type ColorName } from "../foundations.ts";
 import Button from "./Button.astro";
+import Stamp from "./Stamp.astro";
 
 interface Plan {
   name: string;
@@ -32,14 +33,7 @@ const notch = "absolute -left-[0.8rem] size-6 rounded-full bg-paper";
           style={block(color)}
         >
           <div class="relative flex-1 p-gutter">
-            {plan.featured && (
-              <p
-                data-stamp
-                class="absolute right-6 top-6 -rotate-12 border-2 border-cobalt px-3 py-1 font-display text-title uppercase leading-none text-cobalt"
-              >
-                Recommended
-              </p>
-            )}
+            {plan.featured && <Stamp label="Recommended" color="cobalt" class="absolute right-6 top-6" />}
             <h3 class="font-display text-headline uppercase leading-none">{plan.name}</h3>
             <p class="mt-3 flex items-baseline gap-3">
               <span class="font-serif text-headline font-bold leading-none">{plan.price}</span>

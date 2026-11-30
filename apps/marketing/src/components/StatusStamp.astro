@@ -1,0 +1,25 @@
+---
+import { roles, type ColorName } from "../foundations.ts";
+import Stamp from "./Stamp.astro";
+
+export type Status = "held" | "missed" | "inconclusive" | "waiting";
+
+interface Props {
+  status: Status;
+  class?: string;
+}
+
+const looks: Record<Status, { label: string; color: ColorName; solid?: boolean; dashed?: boolean }> = {
+  held: { label: "Held", color: roles.success, solid: true },
+  missed: { label: "Missed", color: roles.error },
+  inconclusive: { label: "Inconclusive", color: "ink" },
+  waiting: { label: "Waiting", color: "ink", dashed: true },
+};
+
+const { status, class: className } = Astro.props;
+const look = looks[status];
+---
+
+<div data-status={status} class:list={["inline-block", className]}>
+  <Stamp {...look} />
+</div>

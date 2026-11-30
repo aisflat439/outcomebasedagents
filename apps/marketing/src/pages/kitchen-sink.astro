@@ -14,6 +14,7 @@ import PosterFrame from "../components/PosterFrame.astro";
 import Pricing from "../components/Pricing.astro";
 import Quote from "../components/Quote.astro";
 import SectionHeading from "../components/SectionHeading.astro";
+import StatusStamp from "../components/StatusStamp.astro";
 import Steps from "../components/Steps.astro";
 import TextBlock from "../components/TextBlock.astro";
 import Link from "../components/Link.astro";
@@ -304,6 +305,16 @@ import Base from "../layouts/Base.astro";
         },
       ]}
     />
+  </Section>
+
+  <Section title="Status stamp" issue={109}>
+    <Label>After a rubber-stamp impression. Each status has its own word, so color is never the only signal.</Label>
+    <div class="flex flex-wrap items-center gap-12 py-6">
+      <StatusStamp status="held" />
+      <StatusStamp status="missed" />
+      <StatusStamp status="inconclusive" />
+      <StatusStamp status="waiting" />
+    </div>
   </Section>
 
   <Section title="FAQ" issue={52}>

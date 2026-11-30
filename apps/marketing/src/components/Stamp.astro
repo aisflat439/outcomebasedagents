@@ -1,0 +1,37 @@
+---
+import { block, type ColorName } from "../foundations.ts";
+
+interface Props {
+  label: string;
+  color?: ColorName;
+  solid?: boolean;
+  dashed?: boolean;
+  class?: string;
+}
+
+const { label, color = "ink", solid = false, dashed = false, class: className } = Astro.props;
+
+const inks: Record<ColorName, string> = {
+  paper: "border-paper text-paper",
+  ink: "border-ink text-ink",
+  tangerine: "border-tangerine text-tangerine",
+  sun: "border-sun text-sun",
+  magenta: "border-magenta text-magenta",
+  tiffany: "border-tiffany text-tiffany",
+  cobalt: "border-cobalt text-cobalt",
+  red: "border-red text-red",
+};
+---
+
+<p
+  data-stamp
+  class:list={[
+    "inline-block -rotate-6 border-y-[3px] px-2 py-1 font-serif text-[1.375rem] font-extrabold uppercase leading-none tracking-[0.12em]",
+    dashed && "border-dashed",
+    solid ? inks.ink : inks[color],
+    className,
+  ]}
+  style={solid ? block(color) : undefined}
+>
+  {label}
+</p>
