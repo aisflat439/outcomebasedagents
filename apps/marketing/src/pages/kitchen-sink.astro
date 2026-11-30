@@ -18,6 +18,7 @@ import ResultCard from "../components/ResultCard.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import StatusStamp from "../components/StatusStamp.astro";
 import Steps from "../components/Steps.astro";
+import WaitlistForm from "../components/WaitlistForm.astro";
 import TextBlock from "../components/TextBlock.astro";
 import Link from "../components/Link.astro";
 import { block, colors, fonts, spacing, typeScale } from "../foundations.ts";
@@ -355,6 +356,11 @@ import Base from "../layouts/Base.astro";
         />
       </div>
     </div>
+  </Section>
+
+  <Section title="Waitlist form" issue={112}>
+    <Label>After Business Reply Mail. Demo only: nothing is sent yet. Try an empty, a bad, then a good email.</Label>
+    <WaitlistForm />
   </Section>
 
   <Section title="FAQ" issue={52}>
