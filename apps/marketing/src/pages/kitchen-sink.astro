@@ -8,6 +8,7 @@ import FeatureGrid from "../components/FeatureGrid.astro";
 import Header from "../components/Header.astro";
 import Hero from "../components/Hero.astro";
 import PosterFrame from "../components/PosterFrame.astro";
+import Pricing from "../components/Pricing.astro";
 import Quote from "../components/Quote.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import Steps from "../components/Steps.astro";
@@ -262,6 +263,28 @@ import Base from "../layouts/Base.astro";
         { title: "Blog posts", body: "We published this, and we expect search traffic to follow." },
         { title: "Tickets", body: "We fixed this bug, and we expect support to hear about it less." },
         { title: "Releases", body: "We shipped this, and we expect people to use it." },
+      ]}
+    />
+  </Section>
+
+  <Section title="Pricing" issue={51}>
+    <Label>Mock prices. Featured plan defaults to cobalt.</Label>
+    <Pricing
+      plans={[
+        {
+          name: "Open source",
+          price: "Free",
+          features: ["Run it on your own AWS", "MIT license", "Every feature, no limits"],
+          cta: { label: "View on GitHub", href: "https://github.com/aisflat439/outcomebasedagents" },
+        },
+        {
+          name: "Hosted",
+          price: "$49",
+          period: "per month",
+          features: ["We run it for you", "Managed connectors", "Model usage included"],
+          cta: { label: "Join the waitlist", href: "/kitchen-sink" },
+          featured: true,
+        },
       ]}
     />
   </Section>
