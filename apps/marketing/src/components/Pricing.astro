@@ -17,34 +17,52 @@ interface Props {
 }
 
 const { plans } = Astro.props;
+const notch = "absolute -left-[0.8rem] size-6 rounded-full bg-paper";
 ---
 
-<ul class="grid gap-6 md:auto-cols-fr md:grid-flow-col">
+<ul class="space-y-10">
   {
-    plans.map((plan) => {
-      const color = plan.color ?? (plan.featured ? "cobalt" : "paper");
-      const tone = toneOf(color);
+    plans.map((plan, i) => {
+      const color = plan.color ?? (plan.featured ? "sun" : "tiffany");
       return (
-        <li data-plan={plan.name} data-featured={plan.featured || undefined} class="flex flex-col border-8 border-ink p-gutter" style={block(color)}>
-          {plan.featured && (
-            <p class="mb-4 self-start bg-sun px-3 py-1 text-caption font-semibold uppercase tracking-[0.2em] text-ink">
-              Recommended
+        <li
+          data-plan={plan.name}
+          data-featured={plan.featured || undefined}
+          class:list={["relative flex max-w-3xl", i % 2 === 1 && "md:ml-auto"]}
+          style={block(color)}
+        >
+          <div class="relative flex-1 p-gutter">
+            {plan.featured && (
+              <p
+                data-stamp
+                class="absolute right-6 top-6 -rotate-12 border-2 border-red px-3 py-1 font-display text-title uppercase leading-none text-red"
+              >
+                Recommended
+              </p>
+            )}
+            <h3 class="font-display text-headline uppercase leading-none">{plan.name}</h3>
+            <p class="mt-3 flex items-baseline gap-3">
+              <span class="font-serif text-headline font-bold leading-none">{plan.price}</span>
+              {plan.period && <span class="text-caption uppercase tracking-[0.2em]">{plan.period}</span>}
             </p>
-          )}
-          <h3 class="font-display text-headline uppercase">{plan.name}</h3>
-          <p class="mt-4">
-            <span class="font-display text-headline">{plan.price}</span>
-            {plan.period && <span class="ml-2 text-caption uppercase tracking-[0.2em]">{plan.period}</span>}
-          </p>
-          <ul class="mt-8 mb-10 flex-1 space-y-3">
-            {plan.features.map((feature) => (
-              <li class="border-t-4 border-current pt-2">{feature}</li>
-            ))}
-          </ul>
-          <div>
-            <Button href={plan.cta.href} tone={tone}>
+            <ul class="mt-6 mb-8 max-w-md">
+              {plan.features.map((feature) => (
+                <li class="border-t border-current py-2">{feature}</li>
+              ))}
+            </ul>
+            <Button href={plan.cta.href} tone={toneOf(color)} variant="secondary">
               {plan.cta.label}
             </Button>
+          </div>
+          <div data-stub class="relative flex w-20 shrink-0 flex-col items-center justify-between border-l-2 border-dashed border-current py-6 sm:w-24">
+            <span aria-hidden="true" class={`${notch} -top-3`} />
+            <span aria-hidden="true" class={`${notch} -bottom-3`} />
+            <p data-admit class="font-display text-title uppercase leading-none tracking-[0.15em] [writing-mode:vertical-rl]">
+              Admit One
+            </p>
+            <p data-serial class="text-caption font-semibold tracking-[0.1em] [writing-mode:vertical-rl]">
+              No. {4001 + i}
+            </p>
           </div>
         </li>
       );
