@@ -1,11 +1,63 @@
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex" />
-    <title>Kitchen sink · Outcome Based Agents</title>
-  </head>
-  <body>
-    <h1>Kitchen sink</h1>
-  </body>
-</html>
+---
+import Section from "../components/kitchen-sink/Section.astro";
+import { colors, spacing, typeScale } from "../foundations.ts";
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="Kitchen sink · Outcome Based Agents" noindex>
+  <header class="bg-ink px-gutter py-section text-paper">
+    <h1 class="font-display text-poster uppercase">Kitchen sink</h1>
+    <p class="mt-6 max-w-xl">Every element, on one page. Look, judge, change.</p>
+  </header>
+
+  <Section title="Foundations" issue={38}>
+    <h3 class="mb-4 font-display text-title uppercase">Palette</h3>
+    <div class="grid grid-cols-2 gap-0 sm:grid-cols-4">
+      {
+        colors.map((c) => (
+          <div
+            data-swatch={c.name}
+            class="flex aspect-square flex-col justify-end p-4"
+            style={`background-color: var(--color-${c.name}); color: var(--color-${c.on});`}
+          >
+            <span class="font-display text-title uppercase">{c.name}</span>
+            <span class="text-caption">{c.value} · {c.source}</span>
+          </div>
+        ))
+      }
+    </div>
+
+    <h3 class="mt-16 mb-4 font-display text-title uppercase">Type</h3>
+    <div class="space-y-8">
+      {
+        typeScale.map((t) => (
+          <div data-type-sample={t.name}>
+            <p class="text-caption uppercase tracking-[0.2em]">
+              {t.name} · {t.font} · {t.use}
+            </p>
+            <p
+              class:list={[t.font === "display" ? "font-display uppercase" : "font-body"]}
+              style={`font-size: var(--text-${t.name}); line-height: var(--text-${t.name}--line-height);`}
+            >
+              Searching for the perfect wave
+            </p>
+          </div>
+        ))
+      }
+    </div>
+
+    <h3 class="mt-16 mb-4 font-display text-title uppercase">Spacing</h3>
+    <div class="space-y-6">
+      {
+        spacing.map((s) => (
+          <div data-spacing={s.name}>
+            <p class="text-caption uppercase tracking-[0.2em]">
+              {s.name} · {s.use}
+            </p>
+            <div class="h-6 bg-tangerine" style={`width: var(--spacing-${s.name});`} />
+          </div>
+        ))
+      }
+    </div>
+  </Section>
+</Base>

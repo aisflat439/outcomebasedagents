@@ -1,0 +1,51 @@
+import { readFileSync } from "node:fs";
+import { experimental_AstroContainer as AstroContainer } from "astro/container";
+import { beforeAll, describe, expect, it } from "vitest";
+import KitchenSink from "../src/pages/kitchen-sink.astro";
+import { colors, spacing, typeScale } from "../src/foundations.ts";
+
+const css = readFileSync(new URL("../src/styles/global.css", import.meta.url), "utf8");
+let html: string;
+
+beforeAll(async () => {
+  const container = await AstroContainer.create();
+  html = await container.renderToString(KitchenSink);
+});
+
+describe("foundations", () => {
+  it("defines every color in the CSS theme", () => {
+    for (const { name, value } of colors) {
+      expect(css).toContain(`--color-${name}: ${value};`);
+    }
+  });
+
+  it("defines every type size in the CSS theme", () => {
+    for (const { name } of typeScale) {
+      expect(css).toContain(`--text-${name}:`);
+    }
+  });
+
+  it("defines every spacing token in the CSS theme", () => {
+    for (const { name } of spacing) {
+      expect(css).toContain(`--spacing-${name}:`);
+    }
+  });
+
+  it("shows a swatch for every color on the kitchen sink", () => {
+    for (const { name } of colors) {
+      expect(html).toContain(`data-swatch="${name}"`);
+    }
+  });
+
+  it("shows a sample of every type size on the kitchen sink", () => {
+    for (const { name } of typeScale) {
+      expect(html).toContain(`data-type-sample="${name}"`);
+    }
+  });
+
+  it("shows every spacing token on the kitchen sink", () => {
+    for (const { name } of spacing) {
+      expect(html).toContain(`data-spacing="${name}"`);
+    }
+  });
+});

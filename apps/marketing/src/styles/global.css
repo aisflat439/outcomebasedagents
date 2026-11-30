@@ -1,0 +1,42 @@
+@import "tailwindcss";
+@import "@fontsource/anton";
+@import "@fontsource-variable/jost";
+
+@theme {
+  --color-*: initial;
+  --color-paper: #f3e9d2;
+  --color-ink: #1b1a17;
+  --color-tangerine: #ee6a24;
+  --color-sun: #f7c531;
+  --color-magenta: #d1306f;
+  --color-tiffany: #7fd1c7;
+  --color-cobalt: #1e4e9a;
+  --color-red: #d52b1e;
+
+  --font-display: "Anton", "Impact", sans-serif;
+  --font-body: "Jost Variable", "Futura", sans-serif;
+
+  --text-poster: clamp(4.5rem, 14vw, 11rem);
+  --text-poster--line-height: 0.88;
+  --text-headline: clamp(2.75rem, 7vw, 5.5rem);
+  --text-headline--line-height: 0.95;
+  --text-title: 2rem;
+  --text-title--line-height: 1.05;
+  --text-body: 1.125rem;
+  --text-body--line-height: 1.6;
+  --text-caption: 0.875rem;
+  --text-caption--line-height: 1.4;
+
+  --spacing-gutter: clamp(1.25rem, 4vw, 3rem);
+  --spacing-section: clamp(5rem, 12vw, 10rem);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+  }
+}
