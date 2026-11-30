@@ -1,6 +1,6 @@
 ---
 import Button from "./Button.astro";
-import Stamp from "./Stamp.astro";
+import Badge from "./Badge.astro";
 
 interface Props {
   action?: string;
@@ -50,7 +50,7 @@ const { action } = Astro.props;
   </div>
 
   <div data-success hidden class="mt-10">
-    <Stamp label="Received" color="cobalt" />
+    <Badge label="Received" color="cobalt" />
     <p class="mt-4 font-mono text-[1.0625rem]">Thanks. We'll write when there's a spot for you.</p>
   </div>
 </form>

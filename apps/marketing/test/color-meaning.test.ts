@@ -42,11 +42,11 @@ describe("color meaning", () => {
     }
   });
 
-  it("stamps Recommended in cobalt, not red", async () => {
+  it("marks Recommended in cobalt, not red", async () => {
     const html = await container.renderToString(Pricing, {
       props: { plans: [{ name: "Hosted", price: "$49", features: [], cta: { label: "Go", href: "/" }, featured: true }] },
     });
-    expect(html).toMatch(/data-stamp[^>]*class="[^"]*\bborder-cobalt\b[^"]*\btext-cobalt\b/);
+    expect(html).toMatch(/data-badge[^>]*class="[^"]*\bborder-cobalt\b[^"]*\btext-cobalt\b/);
   });
 
   it("features the recommended plan in tiffany, not sun", async () => {

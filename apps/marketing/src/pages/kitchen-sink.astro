@@ -16,7 +16,7 @@ import Pricing from "../components/Pricing.astro";
 import Quote from "../components/Quote.astro";
 import ResultCard from "../components/ResultCard.astro";
 import SectionHeading from "../components/SectionHeading.astro";
-import StatusStamp from "../components/StatusStamp.astro";
+import StatusBadge from "../components/StatusBadge.astro";
 import Steps from "../components/Steps.astro";
 import WaitlistForm from "../components/WaitlistForm.astro";
 import WorksWith from "../components/WorksWith.astro";
@@ -309,13 +309,13 @@ import { nav } from "../site.ts";
     />
   </Section>
 
-  <Section title="Status stamp" issue={109}>
-    <Label>After a rubber-stamp impression. Each status has its own word, so color is never the only signal.</Label>
-    <div class="flex flex-wrap items-center gap-12 py-6">
-      <StatusStamp status="held" />
-      <StatusStamp status="missed" />
-      <StatusStamp status="inconclusive" />
-      <StatusStamp status="waiting" />
+  <Section title="Status badge" issue={124}>
+    <Label>After Blue Note's oval label and the ruled STEREO box on Midnight Blue. Each status has its own word.</Label>
+    <div class="flex flex-wrap items-center gap-8 py-6">
+      <StatusBadge status="held" detail="72 pct" />
+      <StatusBadge status="missed" detail="14 pct" />
+      <StatusBadge status="inconclusive" />
+      <StatusBadge status="waiting" />
     </div>
   </Section>
 

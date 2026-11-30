@@ -1,5 +1,5 @@
 ---
-import StatusStamp, { type Status } from "./StatusStamp.astro";
+import StatusBadge, { type Status } from "./StatusBadge.astro";
 
 interface Props {
   issue: string;
@@ -41,7 +41,7 @@ const fields = [
     <p>Predicted: {prediction}. Stop.</p>
     <p>Observed: {observed}. Stop.</p>
     <p class="pt-2 text-right">{from}</p>
-    <StatusStamp status={status} class="sm:absolute sm:bottom-14 sm:right-[30%]" />
+    <StatusBadge status={status} class="sm:absolute sm:bottom-14 sm:right-[30%]" />
   </div>
   <footer class="border-t border-ink px-gutter py-2 font-mono text-[0.75rem] uppercase">
     Paid straight wire · Time sent: {checked}
