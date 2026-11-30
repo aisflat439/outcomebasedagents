@@ -2,7 +2,7 @@
 @import "@fontsource/anton";
 @import "@fontsource-variable/jost";
 
-@theme {
+@theme static {
   --color-*: initial;
   --color-paper: #f3e9d2;
   --color-ink: #1b1a17;

@@ -1,4 +1,6 @@
 import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { compile } from "@tailwindcss/node";
 import { experimental_AstroContainer as AstroContainer } from "astro/container";
 import { beforeAll, describe, expect, it } from "vitest";
 import KitchenSink from "../src/pages/kitchen-sink.astro";
@@ -16,6 +18,15 @@ describe("foundations", () => {
   it("defines every color in the CSS theme", () => {
     for (const { name, value } of colors) {
       expect(css).toContain(`--color-${name}: ${value};`);
+    }
+  });
+
+  it("ships every color in the compiled CSS, even ones no class uses yet", async () => {
+    const stylesDir = fileURLToPath(new URL("../src/styles/", import.meta.url));
+    const compiler = await compile(css, { base: stylesDir, onDependency: () => {} });
+    const output = compiler.build([]);
+    for (const { name, value } of colors) {
+      expect(output).toContain(`--color-${name}: ${value};`);
     }
   });
 
