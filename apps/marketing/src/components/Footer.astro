@@ -1,0 +1,27 @@
+---
+import Link from "./Link.astro";
+
+interface Props {
+  links: { label: string; href: string }[];
+}
+
+const { links } = Astro.props;
+---
+
+<footer class="bg-ink px-gutter pt-section pb-10 text-paper">
+  <p class="font-display text-poster uppercase">Outcome Based Agents</p>
+  <div class="mt-12 flex flex-wrap items-end justify-between gap-8 border-t-4 border-paper pt-6">
+    <ul class="flex flex-wrap gap-x-8 gap-y-2">
+      {
+        links.map((link) => (
+          <li>
+            <Link href={link.href} tone="paper">
+              {link.label}
+            </Link>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="text-caption uppercase tracking-[0.2em]">Open source under the MIT License</p>
+  </div>
+</footer>
