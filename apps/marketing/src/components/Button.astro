@@ -1,0 +1,38 @@
+---
+interface Props {
+  href?: string;
+  variant?: "primary" | "secondary";
+  tone?: "ink" | "paper";
+  type?: "button" | "submit" | "reset";
+  class?: string;
+}
+
+const { href, variant = "primary", tone = "ink", type = "button", class: className } = Astro.props;
+
+const Tag = href ? "a" : "button";
+const tagProps = href ? { href } : { type };
+
+const looks = {
+  ink: {
+    primary: "border-ink bg-ink text-paper",
+    secondary: "border-ink text-ink",
+  },
+  paper: {
+    primary: "border-paper bg-paper text-ink",
+    secondary: "border-paper text-paper",
+  },
+};
+---
+
+<Tag
+  {...tagProps}
+  data-variant={variant}
+  class:list={[
+    "inline-block cursor-pointer border-4 px-6 py-3 font-display text-title uppercase leading-none no-underline",
+    "hover:border-ink hover:bg-sun hover:text-ink",
+    "focus-visible:outline-4 focus-visible:outline-offset-4",
+    tone === "ink" ? "focus-visible:outline-ink" : "focus-visible:outline-paper",
+    looks[tone][variant],
+    className,
+  ]}><slot /></Tag
+>
