@@ -32,7 +32,7 @@ describe("FeatureGrid", () => {
   it("cycles through the palette when no color is given", async () => {
     const html = await container.renderToString(FeatureGrid, { props: { items } });
     expect(html).toContain(block("tangerine"));
-    expect(html).toContain(block("sun"));
+    expect(html).toContain(block("tiffany"));
   });
 
   it("uses an item's own color when given", async () => {

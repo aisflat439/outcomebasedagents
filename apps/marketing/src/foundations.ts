@@ -28,7 +28,7 @@ export const roles = {
   warning: "sun",
 } as const satisfies Record<string, ColorName>;
 
-export const brights: ColorName[] = ["tangerine", "sun", "tiffany", "magenta", "cobalt", "red"];
+export const brights: ColorName[] = ["tangerine", "tiffany", "magenta", "cobalt"];
 
 export const fonts = [
   { name: "display", family: "Anton", use: "Posters and headlines. Tall, condensed, loud." },

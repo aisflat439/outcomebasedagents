@@ -4,7 +4,7 @@ import { beforeAll, describe, expect, it } from "vitest";
 import CallToAction from "../src/components/CallToAction.astro";
 import Pricing from "../src/components/Pricing.astro";
 import Quote from "../src/components/Quote.astro";
-import { block, roles } from "../src/foundations.ts";
+import { block, brights, roles } from "../src/foundations.ts";
 
 const componentsDir = new URL("../src/components/", import.meta.url);
 const components = readdirSync(componentsDir)
@@ -27,6 +27,11 @@ describe("color meaning", () => {
       error: "red",
       warning: "sun",
     });
+  });
+
+  it("never cycles automatic color through red (stop) or sun (caution)", () => {
+    expect(brights).not.toContain("red");
+    expect(brights).not.toContain("sun");
   });
 
   it("never uses red (stop) or sun (caution) for hover, focus, or the current page", () => {
