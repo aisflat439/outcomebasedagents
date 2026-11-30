@@ -40,6 +40,23 @@ describe("FeatureGrid", () => {
     expect(html).toContain(block("cobalt"));
   });
 
+  it("puts the title first in every block, so titles line up across a row", async () => {
+    const html = await container.renderToString(FeatureGrid, { props: { items } });
+    const blocks = [...html.matchAll(/<li[^>]*>\s*(<[a-z0-9]+)/g)].map((m) => m[1]);
+    expect(blocks).toEqual(["<h3", "<h3", "<h3"]);
+    expect(html).not.toMatch(/<li[^>]*justify-end/);
+  });
+
+  it("leaves paper gaps between blocks", async () => {
+    const html = await container.renderToString(FeatureGrid, { props: { items } });
+    expect(html).toMatch(/<ul[^>]*\bgap-\d/);
+  });
+
+  it("sets body text larger than the default body size", async () => {
+    const html = await container.renderToString(FeatureGrid, { props: { items } });
+    expect(html).toMatch(/<p[^>]*text-\[1\.25rem\][^>]*>\s*What we want to be true\./);
+  });
+
   it("is shown on the kitchen sink", async () => {
     const html = await container.renderToString(KitchenSink);
     expect(html).toContain('data-kitchen-sink-section="Feature grid"');
