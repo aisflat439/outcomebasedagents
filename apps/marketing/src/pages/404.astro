@@ -1,0 +1,20 @@
+---
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Base from "../layouts/Base.astro";
+import { nav } from "../site.ts";
+---
+
+<Base title="Page not found · Outcome Based Agents">
+  <Header links={nav} />
+  <main id="main" tabindex="-1" class="focus:outline-none">
+    <Hero
+      color="cobalt"
+      headline="Searching for the perfect page"
+      line="This one got away. Nothing lives at this address."
+      cta={{ label: "Back to shore", href: "/" }}
+    />
+  </main>
+  <Footer links={nav} />
+</Base>

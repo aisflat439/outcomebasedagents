@@ -57,6 +57,17 @@ describe("MarketingStack", () => {
     }
   });
 
+  it("serves the 404 page with a 404 status for missing pages", () => {
+    template.hasResourceProperties("AWS::CloudFront::Distribution", {
+      DistributionConfig: Match.objectLike({
+        CustomErrorResponses: Match.arrayWith([
+          Match.objectLike({ ErrorCode: 403, ResponseCode: 404, ResponsePagePath: "/404.html" }),
+          Match.objectLike({ ErrorCode: 404, ResponseCode: 404, ResponsePagePath: "/404.html" }),
+        ]),
+      }),
+    });
+  });
+
   it("outputs the site URL", () => {
     expect(template.findOutputs("Url").Url.Value).toBe("https://outcomebasedagents.com");
   });

@@ -24,6 +24,7 @@ import TextBlock from "../components/TextBlock.astro";
 import Link from "../components/Link.astro";
 import { block, colors, fonts, spacing, typeScale } from "../foundations.ts";
 import Base from "../layouts/Base.astro";
+import { nav } from "../site.ts";
 ---
 
 <Base title="Kitchen sink · Outcome Based Agents" noindex>
@@ -154,12 +155,7 @@ import Base from "../layouts/Base.astro";
     <div class="-mx-gutter">
       <Header
         current="/docs"
-        links={[
-          { label: "How it works", href: "/how" },
-          { label: "Docs", href: "/docs" },
-          { label: "Pricing", href: "/pricing" },
-          { label: "GitHub", href: "https://github.com/aisflat439/outcomebasedagents" },
-        ]}
+        links={nav}
       />
     </div>
   </Section>
@@ -410,14 +406,7 @@ import Base from "../layouts/Base.astro";
   <Section title="Footer" issue={54}>
     <Label>Full width, as on a real page. After the billing block at the bottom of a poster.</Label>
     <div class="-mx-gutter">
-    <Footer
-      links={[
-        { label: "How it works", href: "/how" },
-        { label: "Docs", href: "/docs" },
-        { label: "Pricing", href: "/pricing" },
-        { label: "GitHub", href: "https://github.com/aisflat439/outcomebasedagents" },
-      ]}
-    />
+      <Footer links={nav} />
     </div>
   </Section>
   </main>
