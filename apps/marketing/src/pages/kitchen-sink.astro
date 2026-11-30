@@ -4,6 +4,7 @@ import Section from "../components/kitchen-sink/Section.astro";
 import Button from "../components/Button.astro";
 import Header from "../components/Header.astro";
 import Hero from "../components/Hero.astro";
+import PosterFrame from "../components/PosterFrame.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import TextBlock from "../components/TextBlock.astro";
 import Link from "../components/Link.astro";
@@ -169,5 +170,34 @@ import Base from "../layouts/Base.astro";
         >.
       </p>
     </TextBlock>
+  </Section>
+
+  <Section title="Poster frame" issue={45}>
+    <div class="grid gap-10 sm:grid-cols-3">
+      <div>
+        <Label>color="ink" (default), with caption</Label>
+        <PosterFrame
+          src="/kitchen-sink/perfect-wave.svg"
+          alt="A yellow sun over magenta, blue, and black waves on orange"
+          caption="After The Endless Summer, 1966"
+        />
+      </div>
+      <div>
+        <Label>color="tiffany"</Label>
+        <PosterFrame
+          src="/kitchen-sink/perfect-wave.svg"
+          alt="A yellow sun over magenta, blue, and black waves on orange"
+          color="tiffany"
+        />
+      </div>
+      <div>
+        <Label>color="red"</Label>
+        <PosterFrame
+          src="/kitchen-sink/perfect-wave.svg"
+          alt="A yellow sun over magenta, blue, and black waves on orange"
+          color="red"
+        />
+      </div>
+    </div>
   </Section>
 </Base>
