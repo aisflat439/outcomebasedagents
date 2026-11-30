@@ -36,6 +36,26 @@ describe("Carousel, rendered on the server", () => {
     expect(html).toContain('aria-label="How it works"');
   });
 
+  it("sits on a mostly empty ink field, like Somethin' Else", () => {
+    expect(html).toMatch(/<section[^>]*data-carousel[^>]*style="background-color: var\(--color-ink\)/);
+  });
+
+  it("stacks its type in a narrow column on the right", () => {
+    expect(html).toMatch(/data-carousel-column[^>]*class="[^"]*\bjustify-self-end\b/);
+  });
+
+  it("gives each item a catalog number, like BLUE NOTE 1595", () => {
+    const numbers = [...html.matchAll(/data-catalog[^>]*>\s*([^<]+?)\s*</g)].map((m) => m[1]);
+    expect(numbers).toEqual(["OBA 4001", "OBA 4002", "OBA 4003"]);
+  });
+
+  it("shows the kicker when an item has one", async () => {
+    const withKicker = await container.renderToString(Carousel, {
+      props: { label: "x", items: [{ kicker: "Side A", title: "Predict", body: "Write it." }] },
+    });
+    expect(withKicker).toMatch(/data-kicker[^>]*>\s*Side A\s*</);
+  });
+
   it("is shown on the kitchen sink", async () => {
     const page = await container.renderToString(KitchenSink);
     expect(page).toContain('data-kitchen-sink-section="Carousel"');
