@@ -49,10 +49,10 @@ describe("Header", () => {
     expect(html).toMatch(/<ul[^>]*\bdivide-x\b/);
   });
 
-  it("marks the current page in red instead of underlining it", async () => {
+  it("marks the current page in cobalt instead of underlining it", async () => {
     const html = await container.renderToString(Header, { props: { links, current: "/docs" } });
     const current = html.match(/<a[^>]*aria-current="page"[^>]*>/)![0];
-    expect(current).toContain("text-red");
+    expect(current).toContain("text-cobalt");
     expect(current).not.toMatch(/[\s"]underline[\s"]/);
   });
 

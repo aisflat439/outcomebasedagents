@@ -10,7 +10,7 @@ const { items } = Astro.props;
   {
     items.map((item) => (
       <details class="group border-t border-current">
-        <summary class="flex cursor-pointer list-none items-baseline justify-between gap-6 py-5 hover:text-red focus-visible:text-red focus-visible:outline-none [&::-webkit-details-marker]:hidden">
+        <summary class="flex cursor-pointer list-none items-baseline justify-between gap-6 py-5 hover:text-cobalt focus-visible:text-cobalt focus-visible:outline-none [&::-webkit-details-marker]:hidden">
           <span class="font-serif text-[clamp(1.5rem,3vw,2rem)] font-semibold leading-tight">{item.question}</span>
           <span aria-hidden="true" class="font-serif text-[2rem] font-light leading-none group-open:hidden">
             +

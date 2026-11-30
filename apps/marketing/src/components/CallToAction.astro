@@ -8,7 +8,7 @@ interface Props {
   color?: ColorName;
 }
 
-const { headline, cta, color = "red" } = Astro.props;
+const { headline, cta, color = "tangerine" } = Astro.props;
 const words = headline.split(/\s+/);
 const tone = toneOf(color);
 const figure = tone === "paper" ? "paper" : "ink";

@@ -35,8 +35,8 @@ describe("CallToAction, after West Side Story", () => {
     expect(html.match(/<a /g)).toHaveLength(1);
   });
 
-  it("defaults to red and accepts another color", async () => {
-    expect(await container.renderToString(CallToAction, { props })).toContain(block("red"));
+  it("defaults to tangerine and accepts another color", async () => {
+    expect(await container.renderToString(CallToAction, { props })).toContain(block("tangerine"));
     expect(await container.renderToString(CallToAction, { props: { ...props, color: "sun" } })).toContain(block("sun"));
   });
 

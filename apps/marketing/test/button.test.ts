@@ -46,9 +46,9 @@ describe("Button", () => {
     expect(html).not.toMatch(/\bborder-4\b/);
   });
 
-  it("shows a red offset block on hover, like a misregistered print, with no highlight", async () => {
+  it("shows a cobalt offset block on hover, like a misregistered print, with no highlight", async () => {
     const html = await render();
-    expect(html).toMatch(/hover:shadow-\[[^\]]*var\(--color-red\)\]/);
+    expect(html).toMatch(/hover:shadow-\[[^\]]*var\(--color-cobalt\)\]/);
     expect(html).not.toMatch(/hover:bg-/);
   });
 

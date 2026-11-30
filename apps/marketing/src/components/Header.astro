@@ -8,9 +8,9 @@ const { links, current } = Astro.props;
 ---
 
 <header class="flex flex-wrap items-end justify-between gap-x-12 gap-y-5 border-y border-ink bg-paper px-gutter py-5">
-  <a href="/" class="group text-ink no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red">
+  <a href="/" class="group text-ink no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cobalt">
     <span data-presents class="block font-serif text-caption italic leading-none">a prediction-first production</span>
-    <span class="mt-1 block font-display text-title uppercase leading-none group-hover:text-red">
+    <span class="mt-1 block font-display text-title uppercase leading-none group-hover:text-cobalt">
       Outcome Based Agents
     </span>
   </a>
@@ -24,8 +24,8 @@ const { links, current } = Astro.props;
               aria-current={link.href === current ? "page" : undefined}
               class:list={[
                 "whitespace-nowrap font-serif text-[0.9375rem] font-semibold leading-none no-underline sm:text-body",
-                "hover:text-red focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red",
-                link.href === current ? "text-red" : "text-ink",
+                "hover:text-cobalt focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cobalt",
+                link.href === current ? "text-cobalt" : "text-ink",
               ]}
             >
               {link.label}

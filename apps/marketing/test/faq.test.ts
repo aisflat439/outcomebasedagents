@@ -43,8 +43,8 @@ describe("FAQ", () => {
     expect(html).toMatch(/<details[^>]*class="[^"]*\bborder-t\b/);
   });
 
-  it("turns red on hover, never a highlight block", () => {
-    expect(html).toContain("hover:text-red");
+  it("turns cobalt on hover, never a highlight block", () => {
+    expect(html).toContain("hover:text-cobalt");
     expect(html).not.toMatch(/hover:bg-/);
   });
 

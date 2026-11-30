@@ -23,7 +23,7 @@ const notch = "absolute -left-[0.8rem] size-6 rounded-full bg-paper";
 <ul class="space-y-10">
   {
     plans.map((plan, i) => {
-      const color = plan.color ?? (plan.featured ? "sun" : "tiffany");
+      const color = plan.color ?? (plan.featured ? "tiffany" : "tangerine");
       return (
         <li
           data-plan={plan.name}
@@ -35,7 +35,7 @@ const notch = "absolute -left-[0.8rem] size-6 rounded-full bg-paper";
             {plan.featured && (
               <p
                 data-stamp
-                class="absolute right-6 top-6 -rotate-12 border-2 border-red px-3 py-1 font-display text-title uppercase leading-none text-red"
+                class="absolute right-6 top-6 -rotate-12 border-2 border-cobalt px-3 py-1 font-display text-title uppercase leading-none text-cobalt"
               >
                 Recommended
               </p>

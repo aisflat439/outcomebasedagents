@@ -28,11 +28,25 @@ The marketing site looks like a film poster or a jazz record from the late '50s 
 4. **Asymmetry and offsets.** Blocks don't have to line up. Equal grids only when the content is truly a set.
 5. **No two neighbors alike.** Adjacent sections use different layouts.
 
+## Color meaning
+
+Color carries meaning before anyone reads a word. Red reads as stop or error, yellow as caution, blue as trust (and as "this is a link"), green and teal as go, orange as energy and enthusiasm.
+
+| Role | Color | Use it for |
+|---|---|---|
+| `action` | cobalt | Link hover, focus, the current page, button offsets, recommendations |
+| `actionOnDark` | tiffany | The same, on ink or other dark blocks |
+| `go` | tangerine | Calls to action and anything that should feel enthusiastic |
+| `error` | red | Errors and things that really should stop someone |
+| `warning` | sun | Warnings |
+
+Red and sun can still appear as poster color in decorative blocks. They never mean "click here" or "this is good." The roles live in `roles` in `apps/marketing/src/foundations.ts`, and a test fails if a hover, focus, or current-page state uses red or sun.
+
 ## Motion and hover
 
 - Nothing moves. No transitions, no animations, no sliding.
-- Hover and focus change instantly, in ways a printer could: a color change (links turn red), or a solid block offset behind something (buttons, like a misregistered print).
-- Never a yellow highlight block.
+- Hover and focus change instantly, in ways a printer could: a color change (links turn cobalt), or a solid block offset behind something (buttons, like a misregistered print, in cobalt).
+- Never a highlight block behind text.
 
 ## Elements
 
