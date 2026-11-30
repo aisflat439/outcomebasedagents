@@ -45,6 +45,13 @@ describe("PosterFrame", () => {
     expect(await container.renderToString(PosterFrame, { props: { ...props, tilt: true } })).toMatch(/-rotate-\d/);
   });
 
+  it("centers itself in its space, with a max width", async () => {
+    const html = await container.renderToString(PosterFrame, { props });
+    expect(html).toMatch(/<figure[^>]*class="[^"]*\bmx-auto\b/);
+    expect(html).toMatch(/<figure[^>]*class="[^"]*\bmax-w-/);
+    expect(html).not.toMatch(/<figure[^>]*class="[^"]*\binline-block\b/);
+  });
+
   it("is shown on the kitchen sink", async () => {
     const html = await container.renderToString(KitchenSink);
     expect(html).toContain('data-kitchen-sink-section="Poster frame"');
