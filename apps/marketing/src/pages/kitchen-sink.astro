@@ -4,6 +4,7 @@ import Section from "../components/kitchen-sink/Section.astro";
 import Button from "../components/Button.astro";
 import Carousel from "../components/Carousel.astro";
 import Comparison from "../components/Comparison.astro";
+import FAQ from "../components/FAQ.astro";
 import FeatureGrid from "../components/FeatureGrid.astro";
 import Header from "../components/Header.astro";
 import Hero from "../components/Hero.astro";
@@ -287,5 +288,27 @@ import Base from "../layouts/Base.astro";
         },
       ]}
     />
+  </Section>
+
+  <Section title="FAQ" issue={52}>
+    <div class="bg-tiffany p-gutter text-ink">
+      <Label>On tiffany. Click a question, or tab to it and press Enter.</Label>
+      <FAQ
+        items={[
+          {
+            question: "Is it open source?",
+            answer: "Yes. It's MIT licensed. Run it yourself on AWS, or use our hosted version.",
+          },
+          {
+            question: "What does the agent need access to?",
+            answer: "Read access to the tools where your outcomes show up: GitHub, analytics, Search Console, and so on.",
+          },
+          {
+            question: "What happens when a prediction fails?",
+            answer: "The agent tells a human and asks which choice to question. It doesn't quietly retry until it passes.",
+          },
+        ]}
+      />
+    </div>
   </Section>
 </Base>
