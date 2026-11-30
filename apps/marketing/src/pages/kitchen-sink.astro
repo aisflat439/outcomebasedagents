@@ -2,6 +2,7 @@
 import Label from "../components/kitchen-sink/Label.astro";
 import Section from "../components/kitchen-sink/Section.astro";
 import Button from "../components/Button.astro";
+import Carousel from "../components/Carousel.astro";
 import Comparison from "../components/Comparison.astro";
 import FeatureGrid from "../components/FeatureGrid.astro";
 import Header from "../components/Header.astro";
@@ -249,6 +250,19 @@ import Base from "../layouts/Base.astro";
       quote="If you don't write down what you expect before an experiment, you lie to yourself."
       name="Every scientist, eventually"
       role="Lab notebook, page one"
+    />
+  </Section>
+
+  <Section title="Carousel" issue={50}>
+    <Label>Click the arrows, or focus a button and use ← →. Changes instantly.</Label>
+    <Carousel
+      label="What the agent watches"
+      items={[
+        { title: "Pull requests", body: "We changed something, and we expect this to happen." },
+        { title: "Blog posts", body: "We published this, and we expect search traffic to follow." },
+        { title: "Tickets", body: "We fixed this bug, and we expect support to hear about it less." },
+        { title: "Releases", body: "We shipped this, and we expect people to use it." },
+      ]}
     />
   </Section>
 </Base>
