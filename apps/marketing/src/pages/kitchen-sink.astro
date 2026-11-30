@@ -1,6 +1,7 @@
 ---
 import Label from "../components/kitchen-sink/Label.astro";
 import Section from "../components/kitchen-sink/Section.astro";
+import Button from "../components/Button.astro";
 import Link from "../components/Link.astro";
 import { colors, spacing, typeScale } from "../foundations.ts";
 import Base from "../layouts/Base.astro";
@@ -80,6 +81,25 @@ import Base from "../layouts/Base.astro";
             >Blue Note</Link
           >.
         </p>
+      </div>
+    </div>
+  </Section>
+
+  <Section title="Button" issue={40}>
+    <div class="grid sm:grid-cols-2">
+      <div class="bg-paper p-gutter">
+        <Label>On light · tone="ink"</Label>
+        <div class="flex flex-wrap gap-4">
+          <Button href="/kitchen-sink">Make a prediction</Button>
+          <Button href="/kitchen-sink" variant="secondary">Read the docs</Button>
+        </div>
+      </div>
+      <div class="bg-magenta p-gutter text-paper">
+        <Label>On dark · tone="paper"</Label>
+        <div class="flex flex-wrap gap-4">
+          <Button href="/kitchen-sink" tone="paper">Make a prediction</Button>
+          <Button href="/kitchen-sink" variant="secondary" tone="paper">Read the docs</Button>
+        </div>
       </div>
     </div>
   </Section>
