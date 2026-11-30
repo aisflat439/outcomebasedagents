@@ -14,19 +14,19 @@ interface Props {
 
 const { left, right } = Astro.props;
 const sides = [
-  { ...left, color: left.color ?? "ink" },
-  { ...right, color: right.color ?? "tangerine" },
+  { ...left, color: left.color ?? "sun", key: "left", offset: "md:mb-24" },
+  { ...right, color: right.color ?? "red", key: "right", offset: "ml-8 md:ml-0 md:mt-24" },
 ];
 ---
 
-<div class="grid md:grid-cols-2">
+<div class="grid gap-6 md:grid-cols-2 md:gap-10">
   {
     sides.map((side) => (
-      <div class="p-gutter py-12" style={block(side.color)}>
+      <div data-side={side.key} class={`p-gutter py-12 ${side.offset}`} style={block(side.color)}>
         <h3 class="font-display text-headline uppercase">{side.title}</h3>
-        <ul class="mt-8 space-y-4">
+        <ul class="mt-8">
           {side.items.map((item) => (
-            <li class="border-t-4 border-current pt-3 text-title leading-snug">{item}</li>
+            <li class="border-t border-current py-3 text-title leading-snug">{item}</li>
           ))}
         </ul>
       </div>

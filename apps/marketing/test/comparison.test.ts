@@ -28,10 +28,27 @@ describe("Comparison", () => {
     expect(html).toContain("See if it held");
   });
 
-  it("defaults to ink on the left and tangerine on the right", async () => {
+  it("defaults to Anatomy of a Murder's sun on the left and red on the right", async () => {
     const html = await container.renderToString(Comparison, { props });
-    expect(html.indexOf(block("ink"))).toBeGreaterThan(-1);
-    expect(html.indexOf(block("ink"))).toBeLessThan(html.indexOf(block("tangerine")));
+    expect(html.indexOf(block("sun"))).toBeGreaterThan(-1);
+    expect(html.indexOf(block("sun"))).toBeLessThan(html.indexOf(block("red")));
+  });
+
+  it("offsets the two blocks by the same amount in opposite directions, keeping them equal height", async () => {
+    const html = await container.renderToString(Comparison, { props });
+    const sides = [...html.matchAll(/<div[^>]*data-side="(left|right)"[^>]*class="([^"]*)"/g)];
+    expect(sides).toHaveLength(2);
+    const [left, right] = sides.map((m) => m[2]);
+    const down = right.match(/md:mt-(\S+)/)?.[1];
+    const up = left.match(/md:mb-(\S+)/)?.[1];
+    expect(down).toBeDefined();
+    expect(down).toBe(up);
+  });
+
+  it("separates items with thin rules", async () => {
+    const html = await container.renderToString(Comparison, { props });
+    expect(html).not.toMatch(/border-t-4/);
+    expect(html).toMatch(/<li[^>]*\bborder-t\b/);
   });
 
   it("uses each side's own color when given", async () => {
