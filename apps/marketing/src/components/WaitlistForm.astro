@@ -1,0 +1,61 @@
+---
+import Button from "./Button.astro";
+import Stamp from "./Stamp.astro";
+
+interface Props {
+  action?: string;
+}
+
+const { action } = Astro.props;
+---
+
+<form data-waitlist novalidate method="post" action={action} class="relative max-w-3xl border border-ink bg-paper p-gutter text-ink">
+  <div aria-hidden="true" class="absolute right-gutter top-gutter hidden w-40 sm:block">
+    <p class="border border-ink px-2 py-1.5 text-center text-[0.625rem] uppercase leading-tight tracking-[0.1em]">
+      No postage necessary if mailed in the United States
+    </p>
+    <div class="mt-3 space-y-1.5">
+      <div class="h-2 bg-ink"></div>
+      <div class="h-2 bg-ink"></div>
+      <div class="h-2 bg-ink"></div>
+      <div class="h-2 bg-ink"></div>
+    </div>
+  </div>
+
+  <div class="sm:pr-48">
+    <h3 class="inline-block border-2 border-ink px-3 py-1 font-display text-[clamp(2rem,5vw,3rem)] uppercase leading-none">
+      Join the waitlist
+    </h3>
+    <p class="mt-2 text-caption uppercase tracking-[0.15em]">First-class mail · Permit No. 4001 · Outcome Based Agents</p>
+    <p class="text-caption uppercase tracking-[0.15em]">Postage will be paid by addressee</p>
+  </div>
+
+  <div data-fields class="mt-10 max-w-lg">
+    <label for="waitlist-email" class="block text-caption font-semibold uppercase tracking-[0.2em]">Your email</label>
+    <input
+      id="waitlist-email"
+      name="email"
+      type="email"
+      autocomplete="email"
+      required
+      aria-describedby="waitlist-email-error"
+      class="mt-1 w-full border-0 border-b-2 border-ink bg-transparent px-0 py-2 font-mono text-[1.25rem] uppercase text-ink outline-none focus-visible:border-cobalt aria-[invalid=true]:border-red"
+    />
+    <p id="waitlist-email-error" data-error hidden class="mt-2 font-mono text-[0.9375rem] text-red">
+      Please enter an email address, like ada@example.com.
+    </p>
+    <div class="mt-8">
+      <Button type="submit">Mail it</Button>
+    </div>
+  </div>
+
+  <div data-success hidden class="mt-10">
+    <Stamp label="Received" color="cobalt" />
+    <p class="mt-4 font-mono text-[1.0625rem]">Thanks. We'll write when there's a spot for you.</p>
+  </div>
+</form>
+
+<script>
+  import { initWaitlists } from "../scripts/waitlist.ts";
+  initWaitlists();
+</script>
