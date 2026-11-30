@@ -2,6 +2,8 @@
 
 The marketing site looks like a film poster or a jazz record from the late '50s to early '70s. Every element is built from a specific reference, not from memory and not from "a nice landing page."
 
+**References are only film posters and jazz album covers from 1958–1972.** Not telegrams, business forms, rubber stamps, tickets, signage, or other things from the same years. "It's from the '60s" isn't enough; it has to be a poster or a cover. If no poster or cover fits an element, ask a human instead of reaching for something else.
+
 ## References
 
 | Reference | Year | What to study |
@@ -68,6 +70,12 @@ Red and sun can still appear as poster color in decorative blocks. They never me
 | FAQ | The Apartment's serif, Bullitt's rules |
 | Call-to-action band | West Side Story |
 | Footer | Poster billing blocks |
+| Status badge | Blue Note's oval label on Midnight Blue |
+| Anatomy of an Outcome | Anatomy of a Murder |
+| Result card | One-Eyed Jacks |
+| Waitlist form | The Apartment's key and tag |
+| Works with | Guess Who's Coming to Dinner's billing |
+| 404 page | The Endless Summer |
 
 ## Checking your work
 
