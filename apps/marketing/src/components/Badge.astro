@@ -1,0 +1,46 @@
+---
+import { block, type ColorName } from "../foundations.ts";
+
+interface Props {
+  label: string;
+  color?: ColorName;
+  solid?: boolean;
+  dashed?: boolean;
+  detail?: string;
+  class?: string;
+}
+
+const { label, color = "ink", solid = false, dashed = false, detail, class: className } = Astro.props;
+
+const inks: Record<ColorName, string> = {
+  paper: "border-paper text-paper",
+  ink: "border-ink text-ink",
+  tangerine: "border-tangerine text-tangerine",
+  sun: "border-sun text-sun",
+  magenta: "border-magenta text-magenta",
+  tiffany: "border-tiffany text-tiffany",
+  cobalt: "border-cobalt text-cobalt",
+  red: "border-red text-red",
+};
+---
+
+<span class:list={["inline-flex items-center gap-2", className]}>
+  <span
+    data-badge
+    class:list={[
+      "inline-block rounded-full border-2 px-4 py-1 font-body text-[0.9375rem] font-semibold uppercase leading-none tracking-[0.2em]",
+      dashed && "border-dashed",
+      solid ? inks.ink : inks[color],
+    ]}
+    style={solid ? block(color) : undefined}
+  >
+    {label}
+  </span>
+  {
+    detail && (
+      <span data-detail class="border border-current px-1.5 py-0.5 font-body text-[0.6875rem] font-semibold uppercase leading-none tracking-[0.15em]">
+        {detail}
+      </span>
+    )
+  }
+</span>

@@ -68,8 +68,8 @@ describe("Pricing", () => {
     expect(html).toMatch(/data-stub[^>]*class="[^"]*\bborder-dashed\b/);
   });
 
-  it("stamps Recommended on the featured plan, never as a highlight block", () => {
-    expect(html).toMatch(/data-stamp[^>]*class="[^"]*-rotate-/);
+  it("marks Recommended with a Blue Note oval, never a highlight block", () => {
+    expect(html).toMatch(/data-badge[^>]*class="[^"]*\brounded-full\b/);
     expect(html).not.toMatch(/bg-sun[^"]*"[^>]*>\s*Recommended/);
   });
 
