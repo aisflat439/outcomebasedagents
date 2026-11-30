@@ -34,6 +34,13 @@ export class MarketingStack extends Stack {
       validation: acm.CertificateValidation.fromDns(zone),
     });
 
+    const directoryIndex = new cloudfront.Function(this, "DirectoryIndex", {
+      code: cloudfront.FunctionCode.fromFile({
+        filePath: fileURLToPath(new URL("./directory-index.js", import.meta.url)),
+      }),
+      runtime: cloudfront.FunctionRuntime.JS_2_0,
+    });
+
     const distribution = new cloudfront.Distribution(this, "Cdn", {
       domainNames: [domainName],
       certificate,
@@ -47,6 +54,9 @@ export class MarketingStack extends Stack {
       defaultBehavior: {
         origin: origins.S3BucketOrigin.withOriginAccessControl(bucket),
         viewerProtocolPolicy: cloudfront.ViewerProtocolPolicy.REDIRECT_TO_HTTPS,
+        functionAssociations: [
+          { function: directoryIndex, eventType: cloudfront.FunctionEventType.VIEWER_REQUEST },
+        ],
       },
     });
 

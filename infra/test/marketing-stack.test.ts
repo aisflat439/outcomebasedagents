@@ -68,6 +68,19 @@ describe("MarketingStack", () => {
     });
   });
 
+  it("rewrites clean URLs to index.html with a viewer-request function", () => {
+    template.hasResourceProperties("AWS::CloudFront::Function", {
+      FunctionConfig: Match.objectLike({ Runtime: "cloudfront-js-2.0" }),
+    });
+    template.hasResourceProperties("AWS::CloudFront::Distribution", {
+      DistributionConfig: Match.objectLike({
+        DefaultCacheBehavior: Match.objectLike({
+          FunctionAssociations: [Match.objectLike({ EventType: "viewer-request" })],
+        }),
+      }),
+    });
+  });
+
   it("outputs the site URL", () => {
     expect(template.findOutputs("Url").Url.Value).toBe("https://outcomebasedagents.com");
   });

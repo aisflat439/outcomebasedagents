@@ -288,6 +288,20 @@
      "Aliases": [
       "outcomebasedagents.com"
      ],
+     "CustomErrorResponses": [
+      {
+       "ErrorCachingMinTTL": 300,
+       "ErrorCode": 403,
+       "ResponseCode": 404,
+       "ResponsePagePath": "/404.html"
+      },
+      {
+       "ErrorCachingMinTTL": 300,
+       "ErrorCode": 404,
+       "ResponseCode": 404,
+       "ResponsePagePath": "/404.html"
+      }
+     ],
      "DefaultCacheBehavior": {
       "CachePolicyId": "658327ea-f89d-4fab-a63d-7e88639e58f6",
       "Compress": true,
@@ -360,7 +374,7 @@
      "cdk-hnb659fds-assets-560195320067-us-east-1"
     ],
     "SourceObjectKeys": [
-     "9490167dcea206b029442cf357340c2aede60e2be91b75242c66c52cba28ee52.zip"
+     "12ef3b72e1e224a4f099b10353e325cfed42baea8c2d5813ed0a5210f02ba085.zip"
     ],
     "DestinationBucketName": {
      "Ref": "SiteE53D7754"
