@@ -1,10 +1,20 @@
 ---
+import Steps from "../components/Steps.astro";
 import Base from "../layouts/Base.astro";
 ---
 
 <Base title="Outcome Based Agents">
   <main id="main" tabindex="-1" class="px-gutter py-section focus:outline-none">
-    <h1 class="font-display text-poster uppercase">Outcome Based Agents</h1>
-    <p class="mt-6 text-title">Predict, then experiment.</p>
+    <p class="font-serif text-body italic">Outcome Based Agents</p>
+    <h1 class="mt-2 font-display text-poster uppercase">Waitlist coming soon</h1>
+    <div class="mt-16">
+      <Steps
+        steps={[
+          { title: "Predict", body: "Write down what you expect to happen, before you build anything." },
+          { title: "Experiment", body: "Run the smallest check that could prove you wrong." },
+          { title: "Result", body: "The agent comes back and tells you if it held." },
+        ]}
+      />
+    </div>
   </main>
 </Base>

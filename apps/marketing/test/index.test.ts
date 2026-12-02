@@ -14,7 +14,12 @@ describe("homepage", () => {
     expect(html).toMatch(/<title>Outcome Based Agents<\/title>/);
   });
 
-  it("has the main heading", () => {
-    expect(html).toMatch(/<h1[^>]*>Outcome Based Agents<\/h1>/);
+  it("says the waitlist is coming soon", () => {
+    expect(html).toMatch(/<h1[^>]*>\s*Waitlist coming soon\s*<\/h1>/);
+  });
+
+  it("shows the steps: predict, experiment, result", () => {
+    const steps = [...html.matchAll(/<h3[^>]*>\s*([^<]+?)\s*<\/h3>/g)].map((m) => m[1]);
+    expect(steps).toEqual(["Predict", "Experiment", "Result"]);
   });
 });
