@@ -1,20 +1,24 @@
 ---
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
 import Hero from "../components/Hero.astro";
 import Steps from "../components/Steps.astro";
 import Base from "../layouts/Base.astro";
+import { liveNav } from "../site.ts";
 ---
 
 <Base title="Outcome Based Agents">
+  <Header links={liveNav} />
   <main id="main" tabindex="-1" class="focus:outline-none">
-    <Hero headline="Waitlist coming soon" line="Outcome Based Agents. Predict first, then know if it worked." />
-    <div class="px-gutter py-section">
-      <Steps
-        steps={[
-          { title: "Predict", body: "Write down what you expect to happen, before you build anything." },
-          { title: "Experiment", body: "Run the smallest check that could prove you wrong." },
-          { title: "Result", body: "The agent comes back and tells you if it held." },
-        ]}
-      />
-    </div>
+    <Hero headline="Waitlist coming soon" line="Predict first, then know if it worked." />
+    <Steps
+      color="sun"
+      steps={[
+        { title: "Predict", body: "Write down what you expect to happen, before you build anything." },
+        { title: "Experiment", body: "Run the smallest check that could prove you wrong." },
+        { title: "Result", body: "The agent comes back and tells you if it held." },
+      ]}
+    />
   </main>
+  <Footer links={liveNav} />
 </Base>

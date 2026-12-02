@@ -1,11 +1,15 @@
 ---
+import { block, type ColorName } from "../foundations.ts";
+
 interface Props {
   steps: { title: string; body: string }[];
+  color?: ColorName;
 }
 
-const { steps } = Astro.props;
+const { steps, color } = Astro.props;
 ---
 
+<div class:list={[color && "p-gutter"]} style={color ? block(color) : undefined}>
 <ol class="grid gap-x-10 gap-y-12 md:grid-flow-col md:auto-cols-fr">
   {
     steps.map((step, i) => (
@@ -19,3 +23,4 @@ const { steps } = Astro.props;
     ))
   }
 </ol>
+</div>
