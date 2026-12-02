@@ -14,8 +14,10 @@ describe("homepage", () => {
     expect(html).toMatch(/<title>Outcome Based Agents<\/title>/);
   });
 
-  it("says the waitlist is coming soon", () => {
-    expect(html).toMatch(/<h1[^>]*>\s*Waitlist coming soon\s*<\/h1>/);
+  it("says the waitlist is coming soon in the hero", () => {
+    expect(html).toMatch(
+      /<section[^>]*style="background-color: var\(--color-tangerine\)[^"]*"[\s\S]*?<h1[^>]*>\s*Waitlist coming soon\s*<\/h1>/,
+    );
   });
 
   it("shows the steps: predict, experiment, result", () => {

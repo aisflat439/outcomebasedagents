@@ -1,13 +1,13 @@
 ---
+import Hero from "../components/Hero.astro";
 import Steps from "../components/Steps.astro";
 import Base from "../layouts/Base.astro";
 ---
 
 <Base title="Outcome Based Agents">
-  <main id="main" tabindex="-1" class="px-gutter py-section focus:outline-none">
-    <p class="font-serif text-body italic">Outcome Based Agents</p>
-    <h1 class="mt-2 font-display text-poster uppercase">Waitlist coming soon</h1>
-    <div class="mt-16">
+  <main id="main" tabindex="-1" class="focus:outline-none">
+    <Hero headline="Waitlist coming soon" line="Outcome Based Agents. Predict first, then know if it worked." />
+    <div class="px-gutter py-section">
       <Steps
         steps={[
           { title: "Predict", body: "Write down what you expect to happen, before you build anything." },
