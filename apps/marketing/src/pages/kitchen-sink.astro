@@ -240,16 +240,15 @@ import { nav } from "../site.ts";
   </Section>
 
   <Section title="Steps" issue={47}>
-    <div class="bg-sun p-gutter text-ink">
-      <Label>On sun</Label>
-      <Steps
-        steps={[
-          { title: "Predict", body: "Write down what you expect to observe, before you build anything." },
-          { title: "Experiment", body: "Run the smallest check that could prove you wrong." },
-          { title: "Result", body: "It held, so move on. Or it didn't, so question the choice." },
-        ]}
-      />
-    </div>
+    <Label>color="sun"</Label>
+    <Steps
+      color="sun"
+      steps={[
+        { title: "Predict", body: "Write down what you expect to observe, before you build anything." },
+        { title: "Experiment", body: "Run the smallest check that could prove you wrong." },
+        { title: "Result", body: "It held, so move on. Or it didn't, so question the choice." },
+      ]}
+    />
   </Section>
 
   <Section title="Comparison" issue={48}>

@@ -1,6 +1,7 @@
 import { experimental_AstroContainer as AstroContainer } from "astro/container";
 import { beforeAll, describe, expect, it } from "vitest";
 import Steps from "../src/components/Steps.astro";
+import { block } from "../src/foundations.ts";
 import KitchenSink from "../src/pages/kitchen-sink.astro";
 
 let container: AstroContainer;
@@ -37,6 +38,11 @@ describe("Steps", () => {
     const html = await container.renderToString(Steps, { props: { steps } });
     expect(html).toMatch(/<h3[^>]*>\s*Predict\s*<\/h3>/);
     expect(html).toContain("Write what you expect.");
+  });
+
+  it("can sit on a color block, so pages don't hand-roll one", async () => {
+    const html = await container.renderToString(Steps, { props: { steps, color: "sun" } });
+    expect(html).toContain(block("sun"));
   });
 
   it("is shown on the kitchen sink", async () => {
